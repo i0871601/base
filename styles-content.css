@@ -1,0 +1,218 @@
+#contents {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    position: relative;
+    color: var(--color-accent-dark);
+    opacity: 1;
+    transition: opacity 0.7s ease-in-out, filter 0.7s ease-in-out;
+}
+
+/*.div-from-add {
+    width: 0%;
+    height: 7rem;
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background-color: var(--fon-color3);
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transition: opacity 0.7s ease-in-out,
+        width 0s ease;
+    transition-delay: 0s, 0.8s;
+}
+.from {
+    overflow: hidden;
+    width: 0;
+    height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    transition: width 0s 0.8s, height 0s 0.8s;
+}
+.from label {
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.from label span {
+    width: 100%;
+    height: 0.15rem;
+    border-radius: 0.15rem;
+    background-color: var(--fon-color2);
+    transform: rotate(45deg);
+}
+.from label span::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--fon-color2);
+    transform: rotate(90deg);
+}
+.from input {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    border-radius: 0;
+    font-size: 1.1rem;
+    border-bottom: 0.2rem solid var(--fon-color2);
+}*/
+
+.content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+#groups {
+    min-width: 17rem;
+    max-width: 25rem;
+    width: 35%;
+    border-right: 0.15rem solid var(--fon-color-2-shadow);
+    transition: min-width 0.7s ease-in-out, 
+        max-width 0.7s ease-in-out, 
+        width 0.7s ease-in-out, 
+        padding 0.7s ease-in-out, 
+        border 0.7s ease-in-out;
+}
+
+#materials {
+    min-width: 17rem;
+    width: calc(100% - 35%);
+    border-right: 0.15rem solid transparent;
+    transition: min-width 0.7s ease-in-out,  
+        width 0.7s ease-in-out, 
+        padding 0.7s ease-in-out, 
+        border 0.7s ease-in-out;
+}
+.title {
+    width: 100%;
+    height: min-content;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+.title p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 1.1rem;
+}
+.title #label-add-group {
+    flex-shrink: 0;
+    width: 2rem;
+    aspect-ratio: 1 / 1;
+    border: 0.15rem dashed var(--fon-color-2-shadow);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border 0.7s ease-in-out;
+}
+.title #label-add-group span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 0.15rem;
+    border-radius: 0.15rem;
+    background-color: var(--fon-color-2-shadow);
+    transition: background-color 0.7s ease-in-out;
+}
+.title #label-add-group span::before {
+    content: '';
+    height: 1rem;
+    width: 0.15rem;
+    border-radius: 0.15rem;
+    background-color: var(--fon-color-2-shadow);
+    transition: background-color 0.7s ease-in-out;
+}
+
+
+.frame-content {
+    height: calc(100% - 3rem);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem 0 0 0;
+}
+.frame-content p {
+    margin: 0;
+}
+
+#revision {
+    width: 0;
+    padding: 0;
+    transition: width 0.7s ease-in-out, 
+        padding 0.7s ease-in-out;
+}
+
+.title #label-add-group:hover {
+    border-color: var(--color-accent-dark);
+}
+.title #label-add-group:hover span{
+    background-color: var(--color-accent-dark);
+}
+.title #label-add-group:hover span::before{
+    background-color: var(--color-accent-dark);
+}
+
+#input-revision:checked ~ #groups {
+    min-width: 0;
+    max-width: 0;
+    width: 0;
+    padding: 0;
+    border-color: transparent;
+}
+#input-revision:checked ~ #materials {
+    min-width: 17rem;
+    width: 35%;
+    border-color: var(--fon-color-2-shadow);
+}
+
+
+#input-revision:checked ~ #revision {
+    width: calc(100% - 35%);
+    padding: 0 1rem;
+}
+
+#input-add-groups:checked ~ #contents,
+#input-add-material:checked ~ #contents {
+    pointer-events: none;
+    filter: blur(0.05rem);
+    opacity: 0.7;
+}
+/*#input-add-groups:checked ~ .div-from-add,
+#input-add-material:checked ~ .div-from-add {
+    width: 100%;
+    opacity: 1;
+    pointer-events: auto;
+    transition-delay: 0s, 0s;
+}
+#input-add-groups:checked ~ .div-from-add #from-add-groups,
+#input-add-material:checked ~ .div-from-add #from-add-material {
+    width: 50vmin;
+    height: 5rem;
+    transition: width 0s 0s, height 0s 0s;
+}*/

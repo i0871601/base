@@ -1,0 +1,249 @@
+/*Авторське право (c) грудень 2026 рік Сікан Іван Валерійович.*/
+:root{
+  --fon-color: #1b1b1e;
+  --color-error: #d9535f;
+  --color-accent: #58a4b0;
+  --color-accent-dark: #373f51;
+  --fon-color-2-shadow: #d8dbe2;
+  --fon-color-2: #ffffff;
+  --fon-color-3: #f8f9fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: var(--fon-color-3);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  position: relative;
+  user-select: none;
+  font-family: 'SourceSans3';
+}
+
+.input {
+  display: none;
+}
+
+#access {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: var(--fon-color);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  opacity: 1;
+  z-index: 15;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.7s ease-in-out,
+    visibility 0s ease-in-out 1s;
+}
+
+#auth-form {
+  height: 50vmin;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  align-content: center;
+  padding: 0 3rem;
+  -webkit-animation: fadeOldUp 1.7s ease-in-out forwards;
+  animation: fadeUp 1.7s ease-in-out forwards; 
+}
+
+#access-code {
+  flex: 1;
+  min-width: 0;
+  height: 3rem;
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+
+  color: var(--fon-color-2-shadow);
+  font-size: 1.1rem;
+  border-bottom: 0.05rem solid var(--color-accent-dark);
+  margin: 0 1rem 0 0;
+
+  transition: border-bottom 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+#access-code::placeholder {
+  transition: color 0.5s ease-in-out;
+  color: rgba(216, 219, 226, 0.5);
+}
+
+#button {
+  flex-shrink: 0;
+  width: 3rem;
+  aspect-ratio: 1/1;
+  background-color: var(--color-accent);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transform: scale(1);
+  transition: transform 0.5s ease-in-out;
+}
+
+.button {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+}
+
+#on {
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out 0.5s;
+}
+
+#on span {
+  background-color: var(--fon-color);
+  border-radius: 0.3rem;
+}
+#on #axis {
+  position: relative;
+  width: 0rem;
+  height: 0.3rem;
+  margin: 0 0 0 0.75rem;
+  display: flex;
+  align-items: center;
+  transition: width 0.5s ease-in-out, margin 0.5s ease-in-out;
+}
+#on #axis .arrow {
+  position: absolute;
+  right: -0.2rem;
+  height: 1.5rem;
+  width: 1rem;
+  display: flex;
+  justify-content: center;
+}
+#on #axis .arrow span {
+  width: 0.3rem;
+  height: 65%;
+}
+#on #axis .arrow span:first-child {
+  transform: rotate(-45deg);
+}
+#on #axis .arrow span:last-child {
+  position: absolute;
+  transform: rotate(45deg);
+  bottom: 0;
+}
+
+#loading {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out 0s;
+}
+#loading span {
+  width: 70%;
+  aspect-ratio: 1 / 1;
+  border: 0.3rem solid rgba(27, 27, 30, 0.2);
+  border-radius: 3rem;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#loading span::before {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 3rem;
+  border: 0.3rem solid transparent;
+  border-top-color: var(--fon-color);
+  transform: rotate(0deg);
+
+  animation: rotate-arc 1.5s linear infinite;
+  animation-play-state: paused;
+}
+
+#error-msg {
+  flex-basis: 100%;
+  width: 100%;
+  color: var(--color-error);
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+
+/*при наведені на ведені тексту*/
+#button:hover #on #axis,
+#auth-form:has(#access-code:not(:placeholder-shown)) #button #on #axis {
+  width: 1.5rem;
+  margin: 0;
+}
+
+/*при кліку*/
+#access-on-off:checked  ~ #access {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#error-toggle:checked ~ #access-code {
+  border-bottom: 0.05rem solid var(--color-error);
+  color: var(--color-error);
+}
+#error-toggle:checked ~ #access-code::placeholder {
+  color: var(--color-error);
+}
+
+#error-toggle:checked ~ #error-msg {
+  opacity: 1;
+}
+
+#on-loading:checked ~ #button #on {
+  opacity: 0;
+  transition-delay: 0s;
+}
+#on-loading:checked ~ #button #loading {
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+#on-loading:checked ~ #button #loading span::before {
+  animation-play-state: running;
+}
+
+
+
+@-webkit-keyframes fadeOldUp {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes rotate-arc {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@font-face {
+  font-family: 'SourceSans3';
+  src: url('SourceSans3-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
