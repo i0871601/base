@@ -108,7 +108,7 @@
     width: 100%;
     height: min-content;
     padding: 0 0 1rem 0;
-    border-bottom: 0.15rem solid var(--fon-color-2-shadow);
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -156,6 +156,10 @@
     width: 100%;
     overflow: hidden;
     transition: height 0.7s ease-in-out;
+    position: absolute;
+    top: calc(3rem - 0.15rem);
+    background-color: var(--fon-color-3);
+    border-bottom: 0.15rem solid var(--fon-color-2-shadow);
 }
 
 
