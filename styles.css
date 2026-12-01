@@ -19,7 +19,7 @@ body {
   padding: 0;
   background-color: var(--fon-color-3);
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   position: relative;
   user-select: none;
@@ -29,7 +29,11 @@ body {
   position: absolute;
   margin: 1rem 0;
   font-size: 0.7rem;
-  color: var(--fon-color-2-shadow);
+  z-index: 25;
+  bottom: 0;
+  opacity: 0.5;
+  color: var(--fon-color-2);
+  transition: opacity 0.7s ease-in-out;
 }
 
 .input {
@@ -196,7 +200,10 @@ body {
 }
 
 /*при кліку*/
-#access-on-off:checked  ~ #access {
+#access-on-off:checked ~ #authorship {
+  opacity: 0;
+}
+#access-on-off:checked ~ #access {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
