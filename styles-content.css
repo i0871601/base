@@ -140,7 +140,8 @@
     height: 0.15rem;
     border-radius: 0.15rem;
     background-color: var(--fon-color-2-shadow);
-    transition: background-color 0.7s ease-in-out;
+    transform: rotate(0deg);
+    transition: background-color 0.7s ease-in-out, transform 0.7s ease-in-out;
 }
 .title #label-add-group span::before {
     content: '';
@@ -208,6 +209,12 @@
 
 #input-add-groups:checked ~ #groups .title #add-groups-form {
     height: 3rem;
+}
+#input-add-groups:checked ~ #groups .title #label-add-group {
+    border-color: transparent;
+}
+#input-add-groups:checked ~ #groups .title #label-add-group span {
+    transform: rotate(45deg);
 }
 /*#input-add-groups:checked ~ .div-from-add,
 #input-add-material:checked ~ .div-from-add {
