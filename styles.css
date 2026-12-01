@@ -25,6 +25,12 @@ body {
   user-select: none;
   font-family: 'SourceSans3';
 }
+#authorship {
+  position: absolute;
+  margin: 1rem 0;
+  font-size: 0.7rem;
+  color: var(--fon-color-2-shadow);
+}
 
 .input {
   display: none;
