@@ -120,12 +120,14 @@
     width: 2rem;
     aspect-ratio: 1 / 1;
     margin: 0.3rem 0 0 1rem;
-    background-color: var(--color-accent);
+    background-color: transparent;
+    border: 0.15rem solid var(--color-accent);
     border-radius: 0.5rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background-color 0.7s ease-in-out, border 0.7s ease-in-out;
 }
 #add-groups-form label span {
     width: 1rem;
@@ -138,6 +140,7 @@
     width: 0.15rem;
     position:absolute;
 }
+
 
 
 .frame-content {
@@ -167,6 +170,10 @@
 }
 #input-add-groups:checked ~ #groups .title #label-add-group:hover span{
     background-color: var(--fon-color-2-shadow);
+}
+#add-groups-form label:hover {
+    border-color: transparent;
+    background-color: var(--color-accent);
 }
 
 #input-revision:checked ~ #groups {
