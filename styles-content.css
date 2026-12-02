@@ -133,7 +133,8 @@
     width: 1rem;
     height: 0.15rem;
     border-radius: 0.15rem;
-    background-color: var(--fon-color-2-shadow);
+    background-color: var(--color-accent);
+    transition: background-color 0.7s ease-in-out;
 }
 #add-groups-form label span:last-child {
     height: 1rem;
@@ -175,6 +176,9 @@
     border-color: transparent;
     background-color: var(--color-accent);
 }
+#add-groups-form label:hover span {
+    background-color: var(--fon-color-3);
+}
 
 #input-revision:checked ~ #groups {
     min-width: 0;
@@ -204,6 +208,7 @@
 }
 #input-add-groups:checked ~ #groups .title #label-add-group span {
     transform: rotate(45deg);
+    background-color: var(--fon-color-3);
 }
 /*#input-add-groups:checked ~ .div-from-add,
 #input-add-material:checked ~ .div-from-add {
