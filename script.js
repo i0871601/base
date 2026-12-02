@@ -71,6 +71,7 @@ function adminAdd() {
             <p>Групи:</p>
             <label for="input-add-groups" id="label-add-group" class="label-add">
               <span></span>
+              <span></span>
             </label>
             <form id="add-groups-form">
               <input type="checkbox" id="send-create-name-group" class="input">
