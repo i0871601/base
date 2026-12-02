@@ -43,8 +43,7 @@
 }
 .title {
     width: 100%;
-    height: min-content;
-    padding: 0 0 1rem 0;
+    height: 2rem;
     position: relative;
     display: flex;
     flex-wrap: wrap;
@@ -94,6 +93,25 @@
     top: calc(3rem - 0.15rem);
     background-color: var(--fon-color-3);
     border-bottom: 0.15rem solid var(--fon-color-2-shadow);
+}
+#create-name-group {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: 0 0 0.3rem var(--fon-color-2-shadow);
+    border-radius: 0.5rem;
+    height: calc(2.6rem - 0.6rem);
+    width: calc(100% - 0.6rem);
+    margin: 0.3rem;
+    padding: 0 0.5rem;
+    background-color: var(--fon-color-2);
+    color: var(--color-accent-dark);
+}
+#create-name-group::placeholder {
+    color: rgba(216, 219, 226, 0.5);
 }
 
 
@@ -146,7 +164,7 @@
 }
 
 #input-add-groups:checked ~ #groups .title #add-groups-form {
-    height: 3rem;
+    height: 3.6rem;
 }
 #input-add-groups:checked ~ #groups .title #label-add-group {
     border-color: transparent;
