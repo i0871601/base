@@ -18,14 +18,6 @@ const valueEl = {
   divMaterial: document.getElementById('materials')
 };
 
-// Перевіряємо, чи символ є буквою (латиниця)
-const isLetter = (char) => /^[a-zA-Z]$/.test(char);
-let session = null;
-let stanCheckbox = false;
-
-const MIN_LOADING_MS = 3000; // мінімум тривалість
-
-
 if(sessionStorage.length === 0) {
   if (valueEl.checkboxAccess.checked) {
     console.log('Сесія астаріла');
@@ -40,21 +32,13 @@ window.addEventListener('pageshow', (event) => {
   }
 });
 
+// Перевіряємо, чи символ є буквою (латиниця)
+const isLetter = (char) => /^[a-zA-Z]$/.test(char);
+let session = null;
+let stanCheckbox = false;
+let textError = "";
 
-//Перевірка ведення
-valueEl.inputEl.addEventListener('input', () => {
-  if (valueEl.errorToggleEl.checked) valueEl.errorToggleEl.checked = false;
-
-  const value = valueEl.inputEl.value;
-
-  if (!value) {
-    valueEl.inputEl.type = "text";
-    return
-  }
-
-  const firstChar = value[0];
-  valueEl.inputEl.type = isLetter(firstChar) ? 'text' : 'password';
-});
+const MIN_LOADING_MS = 3000; // мінімум тривалість
 
 function adminAdd() {
   valueEl.divMain.insertAdjacentHTML( 
@@ -87,23 +71,40 @@ function adminAdd() {
         </div>
     </div>`
   );
-  
-  //const titleEl = valueEl.divMaterial.querySelector('.title');
-  /*titleEl.insertAdjacentHTML(
-    'beforeend',
-    `<label for="input-add-material">
-        <span></span>
-    </label>`
-  );*/
 };
 
+
 //зміна статуса
-function statusEvent (value) {
+function statusEvent (value, text) {
   stanCheckbox = value;
   valueEl.checkboxEl.checked = value;
   valueEl.checkboxEl.disabled = value;
   valueEl.inputEl.readOnly = value;
+
+  if (text) {
+    valueEl.errorToggleEl.checked = true;
+    setTimeout(() => {
+      valueEl.errorToggleEl.checked = false;
+    }, 1000);
+  }
 }
+
+
+//Перевірка ведення
+valueEl.inputEl.addEventListener('input', () => {
+  if (valueEl.errorToggleEl.checked) valueEl.errorToggleEl.checked = false;
+
+  const value = valueEl.inputEl.value;
+
+  if (!value) {
+    valueEl.inputEl.type = "text";
+    return
+  }
+
+  const firstChar = value[0];
+  valueEl.inputEl.type = isLetter(firstChar) ? 'text' : 'password';
+});
+
 
 //відправка і отримання доступу
 valueEl.formEl.addEventListener('submit', async (event) => {
@@ -112,20 +113,15 @@ valueEl.formEl.addEventListener('submit', async (event) => {
 
   const code = valueEl.inputEl.value.trim();
   if (!code) {
-    statusEvent(false);
-    valueEl.errorToggleEl.checked = true;
-    setTimeout(() => {
-      valueEl.errorToggleEl.checked = false;
-    }, 1000);
+    statusEvent(false, true);
     return;
   }
 
-  statusEvent(true);
+  statusEvent(true, false);
   const startedAt = Date.now();
 
 
   try {
-    //а далі треба сказати якщо що виключим стан та чекбокс фолс чере 2 секунди(думаю хватить на максимум чи краще 3?), мінімум через 1,5 секунду, якщо відповідь прийде раніше тоді берем мінімум, 
     const response = await fetch(WORKER_URL, {
       method: 'POST',
       headers: {
@@ -143,26 +139,23 @@ valueEl.formEl.addEventListener('submit', async (event) => {
 
     if (response.ok && data.success) {
       if (data.token) {
-        session = {
-          token: data.token,
-          expiresAt: data.expiresAt
-        };
-        sessionStorage.setItem('session', JSON.stringify(session));
+        sessionStorage.setItem('session', JSON.stringify(data.token, data.expiresAt));
         adminAdd();
       }
       else {
-        session = null;
         console.log('Вхід як звичайний користувач');
+        //рендер користувача
       }
 
       valueEl.inputEl.value = '';
       valueEl.inputEl.type = 'text';
+
       valueEl.checkboxAccess.checked = true;
     } else {
-      console.log(data.message || 'Невірний код доступу');
+      console.log('Невірний код доступу');
       valueEl.inputEl.value = '';
       valueEl.inputEl.type = 'text';
-      statusEvent(false);
+      statusEvent(false, true);
     }
   } catch (error) {
     const elapsed = Date.now() - startedAt;
@@ -172,7 +165,7 @@ valueEl.formEl.addEventListener('submit', async (event) => {
     console.log('Помилка запиту:', error);
     console.log('Помилка з’єднання з сервером');
   } finally {
-    statusEvent(false);
+    statusEvent(false, false);
   }
 });
 
