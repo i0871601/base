@@ -139,11 +139,11 @@ valueEl.formEl.addEventListener('submit', async (event) => {
 
     if (response.ok && data.success) {
       if (data.token) {
-        /*session = {
+        session = {
           token: data.token,
           expiresAt: data.expiresAt
-        };*/
-        sessionStorage.setItem('session', JSON.stringify(data.token+data.expiresAt));
+        };
+        sessionStorage.setItem('session', JSON.stringify());
         adminAdd();
       }
       else {
