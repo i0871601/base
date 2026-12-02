@@ -58,6 +58,7 @@
     font-size: 1.1rem;
 }
 .title #label-add-group {
+    position: relative;
     flex-shrink: 0;
     width: 2rem;
     aspect-ratio: 1 / 1;
@@ -80,6 +81,7 @@
 .title #label-add-group span:last-child {
     height: 1rem;
     width: 0.15rem;
+    position:absolute;
 }
 
 #add-groups-form {
