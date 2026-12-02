@@ -12,69 +12,6 @@
     transition: opacity 0.7s ease-in-out, filter 0.7s ease-in-out;
 }
 
-/*.div-from-add {
-    width: 0%;
-    height: 7rem;
-    position: absolute;
-    z-index: 4;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    background-color: var(--fon-color3);
-    opacity: 0;
-    pointer-events: none;
-    overflow: hidden;
-    transition: opacity 0.7s ease-in-out,
-        width 0s ease;
-    transition-delay: 0s, 0.8s;
-}
-.from {
-    overflow: hidden;
-    width: 0;
-    height: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-end;
-    transition: width 0s 0.8s, height 0s 0.8s;
-}
-.from label {
-    width: 2rem;
-    height: 2rem;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.from label span {
-    width: 100%;
-    height: 0.15rem;
-    border-radius: 0.15rem;
-    background-color: var(--fon-color2);
-    transform: rotate(45deg);
-}
-.from label span::before {
-    content: '';
-    display: block;
-    width: 100%;
-    height: 100%;
-    background-color: var(--fon-color2);
-    transform: rotate(90deg);
-}
-.from input {
-    width: 100%;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background: transparent;
-    border: none;
-    outline: none;
-    box-shadow: none;
-    border-radius: 0;
-    font-size: 1.1rem;
-    border-bottom: 0.2rem solid var(--fon-color2);
-}*/
-
 .content {
     height: 100%;
     display: flex;
