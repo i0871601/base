@@ -63,12 +63,13 @@
     width: 2rem;
     aspect-ratio: 1 / 1;
     border: 0.15rem dashed var(--fon-color-2-shadow);
+    background-color: transparent;
     border-radius: 0.5rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: border 0.7s ease-in-out;
+    transition: border 0.7s ease-in-out, background-color 0.7s ease-in-out;
 }
 .title #label-add-group span {
     width: 1rem;
@@ -121,8 +122,8 @@
 .title #label-add-group:hover span{
     background-color: var(--color-accent-dark);
 }
-.title #label-add-group:hover span::before{
-    background-color: var(--color-accent-dark);
+#input-add-groups:checked ~ #groups .title #label-add-group:hover span{
+    background-color: var(--fon-color-2-shadow);
 }
 
 #input-revision:checked ~ #groups {
@@ -149,6 +150,7 @@
 }
 #input-add-groups:checked ~ #groups .title #label-add-group {
     border-color: transparent;
+    background-color: var(--color-error);
 }
 #input-add-groups:checked ~ #groups .title #label-add-group span {
     transform: rotate(45deg);
