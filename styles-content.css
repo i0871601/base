@@ -171,7 +171,7 @@
     background-color: var(--color-accent-dark);
 }
 #input-add-groups:checked ~ #groups .title #label-add-group:hover span{
-    background-color: var(--fon-color-2-shadow);
+    background-color: var(--fon-color-3);
 }
 #add-groups-form label:hover {
     border-color: transparent;
