@@ -98,7 +98,7 @@ valueEl.inputEl.addEventListener('input', () => {
 
   if (!value) {
     valueEl.inputEl.type = "text";
-    return
+    return;
   }
 
   const firstChar = value[0];
