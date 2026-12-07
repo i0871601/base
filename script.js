@@ -16,7 +16,7 @@ const valueEl = {
   
   divMain: document.getElementById('contents'),
   divGroups: document.getElementById('groups'),
-  divGroupsTitle: divGroups.querySelector('.title'),
+  divGroupsTitle: document.querySelector('#groups .title'),
   divMaterial: document.getElementById('materials')
 };
 
