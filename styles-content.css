@@ -157,12 +157,6 @@
     margin: 0;
 }
 
-#revision {
-    width: 0;
-    padding: 0;
-    transition: width 0.7s ease-in-out, 
-        padding 0.7s ease-in-out;
-}
 
 .title #label-add-group:hover {
     border-color: var(--color-accent-dark);
@@ -181,24 +175,6 @@
     background-color: var(--fon-color-3);
 }
 
-#input-revision:checked ~ #groups {
-    min-width: 0;
-    max-width: 0;
-    width: 0;
-    padding: 0;
-    border-color: transparent;
-}
-#input-revision:checked ~ #materials {
-    min-width: 17rem;
-    width: 35%;
-    border-color: var(--fon-color-2-shadow);
-}
-
-
-#input-revision:checked ~ #revision {
-    width: calc(100% - 35%);
-    padding: 0 1rem;
-}
 
 #input-add-groups:checked ~ #groups .title #add-groups-form {
     height: 3.6rem;
@@ -211,16 +187,3 @@
     transform: rotate(45deg);
     background-color: var(--fon-color-3);
 }
-/*#input-add-groups:checked ~ .div-from-add,
-#input-add-material:checked ~ .div-from-add {
-    width: 100%;
-    opacity: 1;
-    pointer-events: auto;
-    transition-delay: 0s, 0s;
-}
-#input-add-groups:checked ~ .div-from-add #from-add-groups,
-#input-add-material:checked ~ .div-from-add #from-add-material {
-    width: 50vmin;
-    height: 5rem;
-    transition: width 0s 0s, height 0s 0s;
-}*/
