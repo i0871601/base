@@ -82,6 +82,28 @@ function statusEvent (value, text) {
   }
 }
 
+//універсальний відправник
+async function sendApiRequest(url, payload = {}) {
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    try {
+      return await response.json();
+    } catch {
+      return null;
+    }
+  } catch (error) {
+    console.log('Помилка запиту:', error);
+    return null;
+  }
+}
+
 
 //Перевірка ведення
 valueEl.inputEl.addEventListener('input', () => {
@@ -103,7 +125,6 @@ valueEl.inputEl.addEventListener('input', () => {
 valueEl.formEl.addEventListener('submit', async (event) => {
   event.preventDefault();
 
-
   const code = valueEl.inputEl.value.trim();
   if (!code) {
     statusEvent(false, true);
@@ -113,56 +134,51 @@ valueEl.formEl.addEventListener('submit', async (event) => {
   statusEvent(true, false);
   const startedAt = Date.now();
 
+  const payload = {
+    action: 'login',
+    code
+  };
 
-  try {
-    const response = await fetch(WORKER_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ code })
-    });
+  const data = await sendApiRequest(WORKER_URL, payload);
 
-    const data = await response.json();
+  const elapsed = Date.now() - startedAt;
+  if (elapsed < MIN_LOADING_MS) {
+    await new Promise((resolve) => setTimeout(resolve, MIN_LOADING_MS - elapsed));
+  }
 
-    const elapsed = Date.now() - startedAt;
-    if (elapsed < MIN_LOADING_MS) {
-      await new Promise((resolve) => setTimeout(resolve, MIN_LOADING_MS - elapsed));
-    }
-
-    if (response.ok && data.success) {
-      if (data.token) {
-        session = {
-          token: data.token,
-          expiresAt: data.expiresAt
-        };
-        sessionStorage.setItem('session', JSON.stringify(session));
-        adminAdd();
-      }
-      else {
-        console.log('Вхід як звичайний користувач');
-        //рендер користувача
-      }
-
-      valueEl.inputEl.value = '';
-      valueEl.inputEl.type = 'text';
-
-      valueEl.checkboxAccess.checked = true;
-    } else {
-      console.log('Невірний код доступу');
-      valueEl.inputEl.value = '';
-      valueEl.inputEl.type = 'text';
-      statusEvent(false, true);
-    }
-  } catch (error) {
-    const elapsed = Date.now() - startedAt;
-    if (elapsed < MIN_LOADING_MS) {
-      await new Promise((resolve) => setTimeout(resolve, MIN_LOADING_MS - elapsed));
-    }
-    console.log('Помилка запиту:', error);
+  if (!data) {
     console.log('Помилка з’єднання з сервером');
-  } finally {
+
+    valueEl.inputEl.value = '';
+    valueEl.inputEl.type = 'text';
+    statusEvent(false, true);
+    return;
+  }
+
+  if (data.success) {
+    console.log(data);
+
+    if (data.token) {
+      session = {
+        token: data.token,
+        expiresAt: data.expiresAt
+      };
+      sessionStorage.setItem('session', JSON.stringify(session));
+      adminAdd();
+    } else {
+      console.log('Вхід як звичайний користувач');
+      // рендер користувача
+    }
+
+    valueEl.inputEl.value = '';
+    valueEl.inputEl.type = 'text';
+    valueEl.checkboxAccess.checked = true;
     statusEvent(false, false);
+  } else {
+    console.log(data.message || 'Невірний код доступу');
+    valueEl.inputEl.value = '';
+    valueEl.inputEl.type = 'text';
+    statusEvent(false, true);
   }
 });
 
