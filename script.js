@@ -15,6 +15,8 @@ const valueEl = {
   checkboxAccess: document.getElementById('access-on-off'),
   
   divMain: document.getElementById('contents'),
+  divGroups: document.getElementById('groups'),
+  divGroupsTitle: divGroups.querySelector('.title'),
   divMaterial: document.getElementById('materials')
 };
 
@@ -43,33 +45,24 @@ const MIN_LOADING_MS = 3000; // мінімум тривалість
 function adminAdd() {
   valueEl.divMain.insertAdjacentHTML( 
     'afterbegin',
-    `<input type="radio" name="menu" id="input-group" class="input" checked>
-     <input type="checkbox" id="input-add-groups" class="input">
+    `<input type="checkbox" id="input-add-groups" class="input">
      <input type="checkbox" id="input-add-material" class="input">`
   );
 
-  valueEl.divMaterial.insertAdjacentHTML(
-    'beforebegin',
-    `<div id="groups" class="content">
-        <div class="title">
-            <p>Групи:</p>
-            <label for="input-add-groups" id="label-add-group" class="label-add">
-              <span></span>
-              <span></span>
-            </label>
-            <form id="add-groups-form">
-              <input type="checkbox" id="send-create-name-group" class="input">
-              <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
-              <label for="send-create-name-group">
-                <span></span>
-                <span></span>
-              </label>
-            </form>
-        </div>
-        <div class="frame-content">
-          <p>Пусто</p>
-        </div>
-    </div>`
+  valueEl.divGroupsTitle.insertAdjacentHTML(
+    'beforeend',
+    `<label for="input-add-groups" id="label-add-group" class="label-add">
+        <span></span>
+        <span></span>
+      </label>
+      <form id="add-groups-form">
+        <input type="checkbox" id="send-create-name-group" class="input">
+        <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
+        <label for="send-create-name-group">
+          <span></span>
+          <span></span>
+        </label>
+      </form>`
   );
 };
 
