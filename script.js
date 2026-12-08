@@ -82,7 +82,7 @@ function statusEvent (value, text) {
   }
 }
 //Відновлення інпуту
-function recoveryInput {
+function recoveryInput () {
   valueEl.inputEl.value = '';
   valueEl.inputEl.type = 'text';
 }
