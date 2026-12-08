@@ -17,6 +17,7 @@ const valueEl = {
   divMain: document.getElementById('contents'),
   divGroups: document.getElementById('groups'),
   divGroupsTitle: document.querySelector('#groups .title'),
+  divGroupsContent: document.querySelector('#groups .frame-content'),
   divMaterial: document.getElementById('materials')
 };
 
@@ -34,15 +35,12 @@ window.addEventListener('pageshow', (event) => {
   }
 });
 
-// Перевіряємо, чи символ є буквою (латиниця)
-const isLetter = (char) => /^[a-zA-Z]$/.test(char);
-let session = null;
-let stanCheckbox = false;
-let textError = "";
+//функції для адміністрування
+function adminAddMaterial() {
 
-const MIN_LOADING_MS = 3000; // мінімум тривалість
+};
 
-function adminAdd() {
+function adminAddGroups(map) {
   valueEl.divMain.insertAdjacentHTML( 
     'afterbegin',
     `<input type="checkbox" id="input-add-groups" class="input">
@@ -68,8 +66,37 @@ function adminAdd() {
   const inputElAddGroups = document.getElementById('create-name-group');
   const checkboxElAddGroups = document.getElementById('send-create-name-group');
 
-  listenFormAddGroup(formElAddGroups, inputElAddGroups, checkboxElAddGroups);
+  const checkboxOnOffFormAddGroups = document.getElementById('input-add-groups');
+
+  listenFormAddGroup(formElAddGroups, inputElAddGroups, checkboxElAddGroups, checkboxOnOffFormAddGroups);
+
+  if (Array.isArray(map) && map.length > 0) adminAddMaterial();
 };
+
+//Рендер груп 
+function renderGroups (map) {
+  const list = Array.isArray(map) ? map : map ? [map] : [];
+
+  list.forEach((el) => {
+    if (!el || !el.name) return;
+    valueEl.divGroupsContent.insertAdjacentHTML(
+      'beforeend',
+      `
+        <input type="radio" name="radio-groups" class="input">
+        <div class="div-group">
+          <p>${el.name}</p>
+        </div>
+      `
+    );
+  });
+};
+// Перевіряємо, чи символ є буквою (латиниця)
+const isLetter = (char) => /^[a-zA-Z]$/.test(char);
+let session = null;
+let stanCheckbox = false;
+let textError = "";
+
+const MIN_LOADING_MS = 3000; // мінімум тривалість
 
 
 //зміна статуса
@@ -172,12 +199,15 @@ valueEl.formEl.addEventListener('submit', async (event) => {
         time: data.time,
         token: data.token
       };
-      sessionStorage.setItem('session', JSON.stringify(session));
-      adminAdd();
+      adminAddGroups(data.groups);
     } else {
       console.log('Вхід як звичайний користувач');
-      // рендер користувача
+      session = true;
     }
+
+    if (data.groups) renderGroups(data.groups);
+
+    sessionStorage.setItem('session', JSON.stringify(session));
 
     recoveryInput(valueEl.inputEl);
     valueEl.checkboxAccess.checked = true;
@@ -195,7 +225,7 @@ valueEl.checkboxEl.addEventListener('change', () => {
 });
 
 //Функції слухачі
-function listenFormAddGroup (elForm, elInput, checkbox) {
+function listenFormAddGroup (elForm, elInput, checkbox, onOffForm) {
 
   elForm.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -206,7 +236,7 @@ function listenFormAddGroup (elForm, elInput, checkbox) {
       return;
     }
     
-    statusEvent(true, false, checkbox, elInput);
+    statusEvent(true, false, checkbox, elInput, onOffForm);
     const startedAt = Date.now();
     
     const payload = {
@@ -217,19 +247,30 @@ function listenFormAddGroup (elForm, elInput, checkbox) {
       token: session.token
     }
     
-    const data = await sendApiRequest(WORKER_URL, payload);
+    const newgrop = await sendApiRequest(WORKER_URL, payload);
     
-    if (!data) {
+    if (!newgrop) {
       console.log('Помилка з’єднання з сервером');
       statusEvent(false, false, checkbox, elInput);
       recoveryInput(elInput);
       return;
     }
     
-    if (data.success) {
-      console.log(data);
+    if (newgrop.success) {
+      console.log(newgrop);
       statusEvent(false, false, checkbox, elInput);
       recoveryInput(elInput);
+      onOffForm.checked = false;
+      renderGroups(newgrop.groups);
+    } else {
+      if (newgrop.sessionReset) {
+        sessionStorage.clear();
+        session = null;
+        window.location.reload();
+        return;
+      }
+      console.log(newgrop.message || 'Не вдалося додати групу');
+      statusEvent(false, false, checkbox, elInput);
     }
   });
 
