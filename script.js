@@ -74,7 +74,8 @@ function adminAddGroups(map) {
 };
 
 //Рендер груп 
-function renderGroups (map) {
+function renderGroups (start, map) {
+  if (start) valueEl.divGroupsContent.innerHTML = '';
   const list = Array.isArray(map) ? map : map ? [map] : [];
 
   list.forEach((el) => {
@@ -205,7 +206,7 @@ valueEl.formEl.addEventListener('submit', async (event) => {
       session = true;
     }
 
-    if (data.groups) renderGroups(data.groups);
+    if (data.groups) renderGroups(true, data.groups);
 
     sessionStorage.setItem('session', JSON.stringify(session));
 
@@ -236,7 +237,7 @@ function listenFormAddGroup (elForm, elInput, checkbox, onOffForm) {
       return;
     }
     
-    statusEvent(true, false, checkbox, elInput, onOffForm);
+    statusEvent(true, false, checkbox, elInput);
     const startedAt = Date.now();
     
     const payload = {
@@ -261,7 +262,7 @@ function listenFormAddGroup (elForm, elInput, checkbox, onOffForm) {
       statusEvent(false, false, checkbox, elInput);
       recoveryInput(elInput);
       onOffForm.checked = false;
-      renderGroups(newgrop.groups);
+      renderGroups(false, newgrop.groups);
     } else {
       if (newgrop.sessionReset) {
         sessionStorage.clear();
