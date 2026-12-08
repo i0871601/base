@@ -81,6 +81,11 @@ function statusEvent (value, text) {
     }, 1000);
   }
 }
+//Відновлення інпуту
+function recoveryInput {
+  valueEl.inputEl.value = '';
+  valueEl.inputEl.type = 'text';
+}
 
 //універсальний відправник
 async function sendApiRequest(url, payload = {}) {
@@ -149,8 +154,7 @@ valueEl.formEl.addEventListener('submit', async (event) => {
   if (!data) {
     console.log('Помилка з’єднання з сервером');
 
-    valueEl.inputEl.value = '';
-    valueEl.inputEl.type = 'text';
+    recoveryInput();
     statusEvent(false, true);
     return;
   }
@@ -170,14 +174,12 @@ valueEl.formEl.addEventListener('submit', async (event) => {
       // рендер користувача
     }
 
-    valueEl.inputEl.value = '';
-    valueEl.inputEl.type = 'text';
+    recoveryInput();
     valueEl.checkboxAccess.checked = true;
     statusEvent(false, false);
   } else {
     console.log(data.message || 'Невірний код доступу');
-    valueEl.inputEl.value = '';
-    valueEl.inputEl.type = 'text';
+    recoveryInput();
     statusEvent(false, true);
   }
 });
