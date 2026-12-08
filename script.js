@@ -17,10 +17,7 @@ const valueEl = {
   divMain: document.getElementById('contents'),
   divGroups: document.getElementById('groups'),
   divGroupsTitle: document.querySelector('#groups .title'),
-  divMaterial: document.getElementById('materials'),
-
-  formElAddGroups: document.getElementById('add-groups-form'),
-  inputElAddGroups: document.getElementById('create-name-group')
+  divMaterial: document.getElementById('materials')
 };
 
 if(sessionStorage.length === 0) {
@@ -67,15 +64,19 @@ function adminAdd() {
         </label>
       </form>`
   );
+  const formElAddGroups = document.getElementById('add-groups-form');
+  const inputElAddGroups = document.getElementById('create-name-group');
+  const checkboxElAddGroups = document.getElementById('send-create-name-group');
+
+  listenFormAddGroup(formElAddGroups, inputElAddGroups, checkboxElAddGroups);
 };
 
 
 //зміна статуса
-function statusEvent (value, text) {
-  stanCheckbox = value;
-  valueEl.checkboxEl.checked = value;
-  valueEl.checkboxEl.disabled = value;
-  valueEl.inputEl.readOnly = value;
+function statusEvent (value, text, checkbox, input) {
+  checkbox.checked = value;
+  checkbox.disabled = value;
+  input.readOnly = value;
 
   if (text) {
     valueEl.errorToggleEl.checked = true;
@@ -135,11 +136,11 @@ valueEl.formEl.addEventListener('submit', async (event) => {
 
   const code = valueEl.inputEl.value.trim();
   if (!code) {
-    statusEvent(false, true);
+    statusEvent(false, true, valueEl.checkboxEl, valueEl.inputEl);
     return;
   }
 
-  statusEvent(true, false);
+  statusEvent(true, false, valueEl.checkboxEl, valueEl.inputEl);
   const startedAt = Date.now();
 
   const payload = {
@@ -157,8 +158,8 @@ valueEl.formEl.addEventListener('submit', async (event) => {
   if (!data) {
     console.log('Помилка з’єднання з сервером');
 
-    recoveryInput();
-    statusEvent(false, true);
+    recoveryInput(valueEl.inputEl);
+    statusEvent(false, true, valueEl.checkboxEl, valueEl.inputEl);
     return;
   }
 
@@ -167,8 +168,9 @@ valueEl.formEl.addEventListener('submit', async (event) => {
 
     if (data.token) {
       session = {
-        token: data.token,
-        expiresAt: data.expiresAt
+        signature: data.signature,
+        time: data.time,
+        token: data.token
       };
       sessionStorage.setItem('session', JSON.stringify(session));
       adminAdd();
@@ -177,45 +179,63 @@ valueEl.formEl.addEventListener('submit', async (event) => {
       // рендер користувача
     }
 
-    recoveryInput();
+    recoveryInput(valueEl.inputEl);
     valueEl.checkboxAccess.checked = true;
-    statusEvent(false, false);
+    statusEvent(false, false, valueEl.checkboxEl, valueEl.inputEl);
   } else {
     console.log(data.message || 'Невірний код доступу');
     recoveryInput(valueEl.inputEl);
-    statusEvent(false, true);
+    statusEvent(false, true, valueEl.checkboxEl, valueEl.inputEl);
   }
 });
 
 valueEl.checkboxEl.addEventListener('change', () => {
-  if (stanCheckbox) return;
+  if (valueEl.checkboxEl.disabled) return;
   valueEl.formEl.requestSubmit();
 });
 
+//Функції слухачі
+function listenFormAddGroup (elForm, elInput, checkbox) {
 
-valueEl.formElAddGroups.addEventListener('submit', async (event) => {
-  event.preventDefault();
+  elForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    
+    const nameGroups = elInput.value.trim();
+    if (!nameGroups) {
+      statusEvent(false, false, checkbox, elInput);
+      return;
+    }
+    
+    statusEvent(true, false, checkbox, elInput);
+    const startedAt = Date.now();
+    
+    const payload = {
+      action: 'addgroup',
+      nameGroups,
+      signature: session.signature,
+      time: session.time,
+      token: session.token
+    }
+    
+    const data = await sendApiRequest(WORKER_URL, payload);
+    
+    if (!data) {
+      console.log('Помилка з’єднання з сервером');
+      statusEvent(false, false, checkbox, elInput);
+      recoveryInput(elInput);
+      return;
+    }
+    
+    if (data.success) {
+      console.log(data);
+      statusEvent(false, false, checkbox, elInput);
+      recoveryInput(elInput);
+    }
+  });
 
-  const nameGroups = valueEl.inputElAddGroups.value.trim();
-  if (!nameGroups) return;
+  checkbox.addEventListener('change', () => {
+    if (checkbox.disabled) return;
+    elForm.requestSubmit();
+  });
+}
 
-  const startedAt = Date.now();
-
-  const payload = {
-    action: 'addgroup',
-    nameGroups
-  }
-
-  const data = await sendApiRequest(WORKER_URL, payload);
-
-  if (!data) {
-    console.log('Помилка з’єднання з сервером');
-    recoveryInput(valueEl.inputElAddGroups);
-    return;
-  }
-
-  if (data.success) {
-    console.log(data);
-    recoveryInput(valueEl.inputElAddGroups);
-  }
-});
