@@ -17,7 +17,10 @@ const valueEl = {
   divMain: document.getElementById('contents'),
   divGroups: document.getElementById('groups'),
   divGroupsTitle: document.querySelector('#groups .title'),
-  divMaterial: document.getElementById('materials')
+  divMaterial: document.getElementById('materials'),
+
+  formElAddGroups: document.getElementById('add-groups-form'),
+  inputElAddGroups: document.getElementById('create-name-group')
 };
 
 if(sessionStorage.length === 0) {
@@ -82,9 +85,9 @@ function statusEvent (value, text) {
   }
 }
 //Відновлення інпуту
-function recoveryInput () {
-  valueEl.inputEl.value = '';
-  valueEl.inputEl.type = 'text';
+function recoveryInput (element) {
+  element.value = '';
+  element.type = 'text';
 }
 
 //універсальний відправник
@@ -179,7 +182,7 @@ valueEl.formEl.addEventListener('submit', async (event) => {
     statusEvent(false, false);
   } else {
     console.log(data.message || 'Невірний код доступу');
-    recoveryInput();
+    recoveryInput(valueEl.inputEl);
     statusEvent(false, true);
   }
 });
@@ -187,4 +190,32 @@ valueEl.formEl.addEventListener('submit', async (event) => {
 valueEl.checkboxEl.addEventListener('change', () => {
   if (stanCheckbox) return;
   valueEl.formEl.requestSubmit();
+});
+
+
+valueEl.formElAddGroups.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const nameGroups = valueEl.inputElAddGroups.value.trim();
+  if (!nameGroups) return;
+
+  const startedAt = Date.now();
+
+  const payload = {
+    action: 'addgroup',
+    nameGroups
+  }
+
+  const data = await sendApiRequest(WORKER_URL, payload);
+
+  if (!data) {
+    console.log('Помилка з’єднання з сервером');
+    recoveryInput(valueEl.inputElAddGroups);
+    return;
+  }
+
+  if (data.success) {
+    console.log(data);
+    recoveryInput(valueEl.inputElAddGroups);
+  }
 });
