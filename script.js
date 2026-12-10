@@ -1,28 +1,25 @@
 const WORKER_URL = 'https://base-sing-in.i087.workers.dev/';
+const MIN_LOADING_MS = 3000;
 
 const valueEl = {
   formEl: document.getElementById('auth-form'),
   inputEl: document.getElementById('access-code'),
-  
   checkboxEl: document.getElementById('on-loading'),
-  buttonEl: document.getElementById('button'),
-  stanButtonOn: document.getElementById('on'),
-  stanButtonLoading: document.getElementById('loading'),
-  
   errorToggleEl: document.getElementById('error-toggle'),
   errorText: document.getElementById('error-msg'),
-  
   checkboxAccess: document.getElementById('access-on-off'),
-  
+
   divMain: document.getElementById('contents'),
-  divMaterial: document.getElementById('materials')
+  divMaterial: document.getElementById('materials'),
+  divGroupsContent: null
 };
 
-if(sessionStorage.length === 0) {
-  if (valueEl.checkboxAccess.checked) {
-    console.log('Сесія застаріла');
-    window.location.reload();
-  }
+const isLetter = (char) => /^[a-zA-Z]$/.test(char);
+let session = null;
+
+if (sessionStorage.length === 0 && valueEl.checkboxAccess?.checked) {
+  console.log('Сесія застаріла');
+  window.location.reload();
 }
 
 window.addEventListener('pageshow', (event) => {
@@ -32,15 +29,51 @@ window.addEventListener('pageshow', (event) => {
   }
 });
 
+function statusEvent(value, isError, message, checkbox, input) {
+  checkbox.checked = value;
+  checkbox.disabled = value;
+  input.readOnly = value;
 
-//Рендер груп 
-function renderGroups (start, map, divContent) {
-  if (start) divContent.innerHTML = '';
-  const list = Array.isArray(map) ? map : map ? [map] : [];
+  if (!isError) return;
 
+  valueEl.errorToggleEl.checked = true;
+  valueEl.errorText.textContent = message;
+  setTimeout(() => {
+    valueEl.errorToggleEl.checked = false;
+    setTimeout(() => {
+      valueEl.errorText.textContent = 'невірний код доступу';
+    }, 1000);
+  }, 1000);
+}
+
+function resetInput(checkbox, input, errorMsg = '') {
+  input.value = '';
+  input.type = 'text';
+  statusEvent(false, Boolean(errorMsg), errorMsg, checkbox, input);
+}
+
+async function sendApiRequest(payload = {}) {
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return await response.json();
+  } catch (error) {
+    console.log('Помилка запиту:', error);
+    return null;
+  }
+}
+
+function renderGroups(start, groupsData, container = valueEl.divGroupsContent) {
+  if (!container) return;
+  if (start) container.innerHTML = '';
+
+  const list = Array.isArray(groupsData) ? groupsData : groupsData ? [groupsData] : [];
   list.forEach((el) => {
-    if (!el || !el.name) return;
-    divContent.insertAdjacentHTML(
+    if (!el?.name) return;
+    container.insertAdjacentHTML(
       'beforeend',
       `
         <input type="radio" name="radio-groups" class="input">
@@ -50,15 +83,12 @@ function renderGroups (start, map, divContent) {
       `
     );
   });
-};
+}
 
-//функції для адміністрування
-function adminAddMaterial() {
+function adminAddMaterial() {}
 
-};
-
-function adminAddGroups(start, map) {
-  valueEl.divMain.insertAdjacentHTML( 
+function adminAddGroups(start, groups) {
+  valueEl.divMain.insertAdjacentHTML(
     'afterbegin',
     `<input type="radio" name="menu" id="input-group" class="input" checked>
      <input type="radio" name="menu" id="input-material" class="input">
@@ -90,108 +120,89 @@ function adminAddGroups(start, map) {
       </div>
     </div>`
   );
-  const divGroupsContent = document.querySelector('#groups .frame-content');
 
-  const formElAddGroups = document.getElementById('add-groups-form');
-  const inputElAddGroups = document.getElementById('create-name-group');
-  const checkboxElAddGroups = document.getElementById('send-create-name-group');
+  valueEl.divGroupsContent = document.querySelector('#groups .frame-content');
 
-  const checkboxOnOffFormAddGroups = document.getElementById('input-add-groups');
+  listenFormAddGroup(
+    document.getElementById('add-groups-form'),
+    document.getElementById('create-name-group'),
+    document.getElementById('send-create-name-group'),
+    document.getElementById('input-add-groups')
+  );
 
-
-  listenFormAddGroup(formElAddGroups, inputElAddGroups, checkboxElAddGroups, checkboxOnOffFormAddGroups);
-
-  if (Array.isArray(map) && map.length > 0) adminAddMaterial();
-  renderGroups (start, map, divGroupsContent);
-};
-
-// Перевіряємо, чи символ є буквою (латиниця)
-const isLetter = (char) => /^[a-zA-Z]$/.test(char);
-let session = null;
-let stanCheckbox = false;
-
-const MIN_LOADING_MS = 3000; // мінімум тривалість
-
-
-//зміна статуса
-function statusEvent (value, text, textError, checkbox, input) {
-  checkbox.checked = value;
-  checkbox.disabled = value;
-  input.readOnly = value;
-
-  if (text) {
-    valueEl.errorToggleEl.checked = true;
-    valueEl.errorText.textContent = textError;
-    setTimeout(() => {
-      valueEl.errorToggleEl.checked = false;
-      setTimeout(() => { valueEl.errorText.textContent = 'невірний код доступу'; }, 1000);
-    }, 1000);
-  }
-}
-//Відновлення інпуту
-function recoveryInput (element) {
-  element.value = '';
-  element.type = 'text';
+  if (Array.isArray(groups) && groups.length > 0) adminAddMaterial();
+  renderGroups(start, groups);
 }
 
-//універсальний відправник
-async function sendApiRequest(url, payload = {}) {
-  try {
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
+function listenFormAddGroup(elForm, elInput, checkbox, onOffForm) {
+  elForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const nameGroups = elInput.value.trim();
+    if (!nameGroups) {
+      statusEvent(false, false, '', checkbox, elInput);
+      return;
+    }
+
+    statusEvent(true, false, '', checkbox, elInput);
+
+    const newGroup = await sendApiRequest({
+      action: 'addgroup',
+      nameGroups,
+      signature: session.signature,
+      time: session.time,
+      token: session.token
     });
 
-    try {
-      return await response.json();
-    } catch {
-      return null;
+    if (!newGroup) {
+      console.log('Помилка з’єднання з сервером');
+      resetInput(checkbox, elInput);
+      return;
     }
-  } catch (error) {
-    console.log('Помилка запиту:', error);
-    return null;
-  }
+
+    if (newGroup.success) {
+      console.log(newGroup);
+      resetInput(checkbox, elInput);
+      if (onOffForm) onOffForm.checked = false;
+      renderGroups(false, newGroup.groups);
+      return;
+    }
+
+    if (newGroup.sessionReset) {
+      sessionStorage.clear();
+      session = null;
+      window.location.reload();
+      return;
+    }
+
+    console.log(newGroup.message || 'Не вдалося додати групу');
+    statusEvent(false, false, '', checkbox, elInput);
+  });
+
+  checkbox.addEventListener('change', () => {
+    if (!checkbox.disabled) elForm.requestSubmit();
+  });
 }
 
-
-//Перевірка ведення
 valueEl.inputEl.addEventListener('input', () => {
   if (valueEl.errorToggleEl.checked) valueEl.errorToggleEl.checked = false;
-
-  const value = valueEl.inputEl.value;
-
-  if (!value) {
-    valueEl.inputEl.type = "text";
-    return;
-  }
-
-  const firstChar = value[0];
-  valueEl.inputEl.type = isLetter(firstChar) ? 'text' : 'password';
+  const val = valueEl.inputEl.value;
+  valueEl.inputEl.type = !val ? 'text' : isLetter(val[0]) ? 'text' : 'password';
 });
 
-
-//відправка і отримання доступу
 valueEl.formEl.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const code = valueEl.inputEl.value.trim();
   if (!code) {
-    statusEvent(false, true, 'невірний код доступу', valueEl.checkboxEl, valueEl.inputEl);
+    statusEvent(false, true, 'ведіть код доступу', valueEl.checkboxEl, valueEl.inputEl);
     return;
   }
 
   statusEvent(true, false, '', valueEl.checkboxEl, valueEl.inputEl);
   const startedAt = Date.now();
 
-  const payload = {
-    action: 'login',
-    code
-  };
-
-  const data = await sendApiRequest(WORKER_URL, payload);
+  const data = await sendApiRequest({ action: 'login', code });
 
   const elapsed = Date.now() - startedAt;
   if (elapsed < MIN_LOADING_MS) {
@@ -200,99 +211,31 @@ valueEl.formEl.addEventListener('submit', async (event) => {
 
   if (!data) {
     console.log('Помилка з’єднання з сервером');
-
-    recoveryInput(valueEl.inputEl);
-    statusEvent(false, true, 'Помилка з’єднання з сервером', valueEl.checkboxEl, valueEl.inputEl);
+    resetInput(valueEl.checkboxEl, valueEl.inputEl, 'Помилка з’єднання з сервером');
     return;
   }
 
-  if (data.success) {
-    console.log(data);
-
-    if (data.token) {
-      session = {
-        signature: data.signature,
-        time: data.time,
-        token: data.token
-      };
-      adminAddGroups(true, data.groups);
-    } else {
-      console.log('Вхід як звичайний користувач');
-      session = true;
-    }
-
-    sessionStorage.setItem('session', JSON.stringify(session));
-
-    recoveryInput(valueEl.inputEl);
-    valueEl.checkboxAccess.checked = true;
-    statusEvent(false, false, '', valueEl.checkboxEl, valueEl.inputEl);
-  } else {
+  if (!data.success) {
     console.log(data.message);
-    recoveryInput(valueEl.inputEl);
-    statusEvent(false, true, data.message, valueEl.checkboxEl, valueEl.inputEl);
+    resetInput(valueEl.checkboxEl, valueEl.inputEl, data.message);
+    return;
   }
+
+  console.log(data);
+
+  if (data.token) {
+    session = { signature: data.signature, time: data.time, token: data.token };
+    adminAddGroups(true, data.groups);
+  } else {
+    console.log('Вхід як звичайний користувач');
+    session = true;
+  }
+
+  sessionStorage.setItem('session', JSON.stringify(session));
+  resetInput(valueEl.checkboxEl, valueEl.inputEl);
+  valueEl.checkboxAccess.checked = true;
 });
 
 valueEl.checkboxEl.addEventListener('change', () => {
-  if (valueEl.checkboxEl.disabled) return;
-  valueEl.formEl.requestSubmit();
+  if (!valueEl.checkboxEl.disabled) valueEl.formEl.requestSubmit();
 });
-
-//Функції слухачі
-function listenFormAddGroup (elForm, elInput, checkbox, onOffForm) {
-
-  elForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    
-    const nameGroups = elInput.value.trim();
-    if (!nameGroups) {
-      statusEvent(false, false, '', checkbox, elInput);
-      return;
-    }
-    
-    statusEvent(true, false, '', checkbox, elInput);
-    const startedAt = Date.now();
-    
-    const payload = {
-      action: 'addgroup',
-      nameGroups,
-      signature: session.signature,
-      time: session.time,
-      token: session.token
-    }
-    
-    const newgrop = await sendApiRequest(WORKER_URL, payload);
-    
-    if (!newgrop) {
-      console.log('Помилка з’єднання з сервером');
-      statusEvent(false, false, '', checkbox, elInput);
-      recoveryInput(elInput);
-      return;
-    }
-    
-    if (newgrop.success) {
-      console.log(newgrop);
-      statusEvent(false, false, '', checkbox, elInput);
-      recoveryInput(elInput);
-      onOffForm.checked = false;
-      const divGroupsContent = document.querySelector('#groups .frame-content');
-      renderGroups(false, newgrop.groups, divGroupsContent);
-    } else {
-      if (newgrop.sessionReset) {
-        sessionStorage.clear();
-        session = null;
-        window.location.reload();
-        return;
-      }
-      console.log(newgrop.message || 'Не вдалося додати групу');
-      statusEvent(false, false, '', checkbox, elInput);
-      recoveryInput(elInput);
-    }
-  });
-
-  checkbox.addEventListener('change', () => {
-    if (checkbox.disabled) return;
-    elForm.requestSubmit();
-  });
-}
-
