@@ -98,7 +98,7 @@ function adminAddGroups(start, groups) {
   );
 
   valueEl.divMaterial.insertAdjacentHTML(
-    'beforeend',
+    'beforebegin',
     `<div id="groups" class="content">
       <div class="title">
         <p>Групи:</p>
