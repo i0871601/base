@@ -210,13 +210,6 @@ body {
   pointer-events: none;
 }
 
-#error-toggle:checked ~ #access-code {
-  border-bottom: 0.05rem solid var(--color-error);
-  color: var(--color-error);
-}
-#error-toggle:checked ~ #access-code::placeholder {
-  color: var(--color-error);
-}
 
 #error-toggle:checked ~ #error-msg {
   opacity: 1;
