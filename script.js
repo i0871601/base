@@ -115,7 +115,7 @@ valueEl.formEl.addEventListener('submit', async (event) => {
     session = { signature: data.signature, time: data.time, token: data.token };
     sessionStorage.setItem('session', JSON.stringify(session));
     loadScript('./admin.js', () => {
-      window.initApp?.(true, mapData)
+      window.initApp?.(true, data.groups)
       resetInput();
       valueEl.checkboxAccess.checked = true;
     });
