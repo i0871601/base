@@ -43,7 +43,7 @@ function statusEvent(value, isError, message, checkbox, input) {
     setTimeout(() => {
       valueEl.errorText.textContent = 'невірний код доступу';
     }, 1000);
-  }, 1000);
+  }, 2000);
 }
 
 function resetInput(checkbox, input, errorMsg = '') {
