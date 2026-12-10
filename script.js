@@ -193,8 +193,8 @@ function listenFormAddGroup(elForm, elInput, checkbox, onOffForm) {
 
 valueEl.inputEl.addEventListener('input', () => {
   if (valueEl.errorToggleEl.checked) valueEl.errorToggleEl.checked = false;
-  const value = valueEl.inputEl.value;
-  valueEl.inputEl.type = !value ? 'text' : isLetter(val[0]) ? 'text' : 'password';
+  const key = valueEl.inputEl.value;
+  valueEl.inputEl.type = !key ? 'text' : isLetter(key[0]) ? 'text' : 'password';
 });
 
 valueEl.formEl.addEventListener('submit', async (event) => {
