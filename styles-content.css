@@ -96,6 +96,7 @@
     border-bottom: 0.15rem solid var(--fon-color-2-shadow);
     display: flex;
     align-items: flex-start;
+    z-index: 4;
 }
 #create-name-group {
     appearance: none;
@@ -244,24 +245,29 @@
     display: flex;
     gap: 1rem;
     align-items: center;
+    position: relative;
+}
+.div-group .title-content-group .key p {
     color: var(--fon-color);
-    opacity: 0.7;
-        padding: 0 0 0.3rem 0;
+    opacity: 0.5;
 }
-.div-group .title-content-group .key .copy-key {
-    
-}
+.div-group .title-content-group .key .copy-key,
 .div-group .title-content-group .key span::before {
-    content: '';
-    display: block;
     width: 0.9rem;
     aspect-ratio: 1 / 1;
     border: 0.1rem solid var(--fon-color-2-shadow);
     border-radius: 0.3rem;
+    position: absolute;
+    bottom: 0.15rem;
+    right: -1.5rem; 
+}
+
+.div-group .title-content-group .key span::before {
+    content: '';
+    display: block;
     box-sizing: border-box;
     top: 0.17rem;
     right: 0.15rem;
-    position: absolute;
     background-color: var(--fon-color-2);
 }
 
