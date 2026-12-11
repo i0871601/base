@@ -201,7 +201,6 @@ body {
 
 /*при кліку*/
 #access-on-off:checked ~ #authorship {
-  opacity: 0.3;
   color: var(--fon-color);
 }
 #access-on-off:checked ~ #access {
