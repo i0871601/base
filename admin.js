@@ -50,7 +50,12 @@ function renderGroups(start, groupsData, container) {
             <P class="key">${el.key}</p>
             <span class="copy-key"></span>
           </div>
-          <input type="radio" name="on-off-setting" id="on-setting-${el.id}" class="input-setting">
+          <input type="radio" name="on-off-setting" id="on-setting-${el.id}" class="input">
+          <label for="on-setting-${el.id} class="input-setting">
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
           <div class="setting-groups">
             <p>${textAccess}</p>
             <p>Видалити</p>
