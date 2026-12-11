@@ -227,32 +227,32 @@
     cursor: pointer;
     transition: border 0.5s ease-in-out;
 }
-.div-group .title-content-group {
+.title-content-group {
     width: 100%;
     height: min-content;
     display: flex;
     flex-wrap: wrap;
     padding: 0 2rem 0 0;
 }
-.div-group .title-content-group p:first-child {
+.title-content-group p:first-child {
     flex: 0 0 100%;
     width: 100%;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.div-group .title-content-group .key {
+.title-content-group .key {
     display: flex;
     gap: 1rem;
     align-items: center;
     position: relative;
 }
-.div-group .title-content-group .key p {
+.title-content-group .key p {
     color: var(--fon-color);
     opacity: 0.5;
 }
-.div-group .title-content-group .key .copy-key,
-.div-group .title-content-group .key span::before {
+.title-content-group .key .copy-key,
+.title-content-group .key span::before {
     width: 0.9rem;
     aspect-ratio: 1 / 1;
     border: 0.1rem solid var(--fon-color-2-shadow);
@@ -261,13 +261,12 @@
     bottom: 0.15rem;
     right: -1.5rem; 
 }
-
-.div-group .title-content-group .key span::before {
+.title-content-group .key span::before {
     content: '';
     display: block;
     box-sizing: border-box;
-    top: 0.17rem;
-    right: 0.15rem;
+    bottom: 0.17rem;
+    left: 0.15rem;
     background-color: var(--fon-color-2);
 }
 
@@ -288,7 +287,7 @@
     border-radius: 0.5rem;
     background-color: var(--fon-color-2-shadow);
 }
-.div-group .input-setting .setting-groups {
+.setting-groups {
     position: absolute;
     display: flex;
     flex-direction: column;
@@ -308,7 +307,7 @@
     cursor: auto;
     transition: opacity 0.5s ease-in-out;
 }
-.div-group .input-setting .setting-groups label {
+.setting-groups label {
     position: absolute;
     top: -1.5rem;
     right: 0.1rem;
@@ -317,7 +316,7 @@
     display: flex;
     cursor: pointer;
 }
-.div-group .input-setting .setting-groups p {
+.setting-groups p {
     opacity: 0.7;
     cursor: pointer;
     transition: opacity 0.5s ease-in-out;
@@ -343,7 +342,7 @@
 .div-group .input-setting:hover span {
     
 }
-.div-group .input-setting .setting-groups p:hover {
+.setting-groups p:hover {
     opacity: 1;
 }
 
