@@ -41,7 +41,9 @@ function renderGroups(start, groupsData, container) {
   });
 }
 
-function adminAddMaterial() {}
+function adminAddMaterial(titleMaterial, frameContentMaterial) {
+
+}
 
 function listenFormAddGroup(elForm, elInput, checkbox, onOffForm, frameContentGroups) {
   elForm.addEventListener('submit', async (event) => {
@@ -132,6 +134,18 @@ function initApp (start, mapData) {
         </div>`
     );
 
+    titleMaterial.insertAdjacentHTML(
+      'beforeend',
+      `<label for="input-group" id="label-off-material">
+        <span id="axis-off">
+          <div class="arrow-off">
+            <span>
+            <span>
+          </div>
+        <span>
+      </label>`
+    );
+
     const frameContentGroups = document.querySelector('#groups .frame-content');
 
     listenFormAddGroup(
@@ -143,7 +157,7 @@ function initApp (start, mapData) {
     );
 
     if (Array.isArray(mapData) && mapData.length > 0) {
-        adminAddMaterial();
+        //adminAddMaterial(titleMaterial, frameContentMaterial);
         renderGroups(start, mapData, frameContentGroups);
     } else {
         frameContentMaterial.insertAdjacentHTML (
