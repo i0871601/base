@@ -97,15 +97,15 @@ valueEl.formEl.addEventListener('submit', async (event) => {
     await new Promise((resolve) => setTimeout(resolve, MIN_LOADING_MS - elapsed));
   }
 
-  if (!data) {
-    console.log('Помилка з’єднання з сервером');
-    resetInput('Помилка з’єднання з сервером');
-    return;
-  }
-
   if (!data.success) {
     console.log(data.message);
     resetInput(data.message);
+    return;
+  }
+
+  if (!data) {
+    console.log('Помилка з’єднання з сервером');
+    resetInput('Помилка з’єднання з сервером');
     return;
   }
 

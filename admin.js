@@ -41,17 +41,24 @@ function renderGroups(start, groupsData, container) {
     wrapper.insertAdjacentHTML(
       'beforeend',
       `
-        <input type="radio" name="frame" class="input">
-        <div class="div-group">
+        <input type="radio" name="frame" id="input-div-${el.id}" class="input">
+        <label for="input-div-${el.id}" class="div-group">
           <p>${el.name}</p>
-        </div>
+          
+        </label>
       `
     );
   });
 }
 
 function adminAddMaterial(titleMaterial, frameContentMaterial) {
-
+  titleMaterial.insertAdjacentHTML(
+    'beforeend',
+    `<label for="input-add-material> id="label-add-materials" class="label-add">
+      <span></span>
+      <span></span>
+    </label>`
+  );
 }
 
 function listenFormAddGroup(elForm, elInput, checkbox, onOffForm, frameContentGroups) {
