@@ -339,6 +339,10 @@
 #add-groups-form label:hover span {
     background-color: var(--fon-color-3);
 }
+
+.div-group .input-setting:hover span {
+    
+}
 .div-group .input-setting .setting-groups p:hover {
     opacity: 1;
 }
