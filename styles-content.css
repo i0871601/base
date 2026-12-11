@@ -257,6 +257,8 @@
     box-shadow: 0 0 0.3rem var(--fon-color-2-shadow);
     z-index: 3;
     opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
 }
 .div-group .input-setting .setting-groups label {
     position: absolute;
@@ -302,5 +304,6 @@
     border-left-color: var(--color-accent);
 }
 .div-group .input:checked ~ .input-setting .setting-groups {
-
+    opacity: 1;
+    pointer-events: auto;
 }
