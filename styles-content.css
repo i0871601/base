@@ -184,6 +184,21 @@
     overflow-y: auto;
     overflow-x: hidden;
 }
+.frame-content::-webkit-scrollbar {
+    margin: 1rem 0;
+    width: 0.5rem;
+    background-color: transparent;
+}
+.frame-content::-webkit-scrollbar-corner {
+    background: transparent;
+}
+.frame-content::-webkit-scrollbar-thumb {
+    background-color: var(--color-accent-dark);
+    border-radius: 25px;
+}
+.frame-content::-webkit-scrollbar-track {
+    background: transparent;
+}
 .frame-content p {
     margin: 0;
 }
