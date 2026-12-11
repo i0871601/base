@@ -30,8 +30,9 @@ function renderGroups(start, groupsData, container) {
   if (!wrapper) {
     container.insertAdjacentHTML(
       'beforeend',
-      `<div class="frame-wrapper-content"></div>`
+      '<div class="frame-wrapper-content"></div>'
     );
+    wrapper = container.querySelector('div.frame-wrapper-content');
   }
 
   const list = Array.isArray(groupsData) ? groupsData : groupsData ? [groupsData] : [];
