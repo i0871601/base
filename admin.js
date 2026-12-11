@@ -25,6 +25,7 @@ function resetInput_2(elCheckbox, elInput, message = '') {
 function renderGroups(start, groupsData, container) {
   if (!container) return;
   if (start) container.innerHTML = '';
+  if (getComputedStyle(container).alignItems !== 'flex-start') container.style.alignItems = 'flex-start';
 
   const list = Array.isArray(groupsData) ? groupsData : groupsData ? [groupsData] : [];
   list.forEach((el) => {
