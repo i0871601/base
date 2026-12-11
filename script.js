@@ -1,5 +1,5 @@
 const WORKER_URL = 'https://base-sing-in.i087.workers.dev/';
-const MIN_LOADING_MS = 3000;
+const MIN_LOADING_MS = 2000;
 
 const valueEl = {
   formEl: document.getElementById('auth-form'),
