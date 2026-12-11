@@ -137,8 +137,8 @@ function initApp (start, mapData) {
     titleMaterial.insertAdjacentHTML(
       'beforeend',
       `<label for="input-group" id="label-off-material">
-          <span>
-          <span>
+          <span></span>
+          <span></span>
        </label>`
     );
 
