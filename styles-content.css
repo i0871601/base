@@ -213,7 +213,7 @@
 .div-group {
     width: 100%;
     height: min-content;
-    padding: 0.3rem 0.5rem;
+    padding: 0.3rem 1rem 0.3rem 0.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -224,7 +224,26 @@
     cursor: pointer;
     transition: border 0.5s ease-in-out;
 }
-
+.div-group .input-setting {
+    position: relative;
+    width: 0.5rem;
+    height: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+.div-group .input-setting span {
+    width: 0.3rem;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.5rem;
+    background-color: var(--fon-color-2-shadow);
+}
+.div-group .input-setting .setting-groups {
+    position: absolute;
+    display: none;
+}
 
 .title #label-add-group:hover {
     border-color: var(--color-accent-dark);
