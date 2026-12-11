@@ -13,6 +13,7 @@
 }
 
 .content {
+    min-width: 0;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -21,9 +22,9 @@
 }
 
 #groups {
+    flex: 0 0 35%;
     min-width: 17rem;
     max-width: 25rem;
-    width: 35%;
     border-right: 0.15rem solid var(--fon-color-2-shadow);
     transition: min-width 0.7s ease-in-out, 
         max-width 0.7s ease-in-out, 
@@ -33,8 +34,8 @@
 }
 
 #materials {
+    flex: 1 1 auto;
     min-width: 17rem;
-    width: calc(100% - 35%);
     border-right: 0.15rem solid transparent;
     transition: min-width 0.7s ease-in-out,  
         width 0.7s ease-in-out, 
