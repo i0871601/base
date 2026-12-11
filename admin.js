@@ -38,7 +38,7 @@ function renderGroups(start, groupsData, container) {
   const list = Array.isArray(groupsData) ? groupsData : groupsData ? [groupsData] : [];
   list.forEach((el) => {
     if (!el?.name) return;
-    const textAccess = el.access === 1 ? 'Закрити' : 'Відкрити';
+    const textAccess = el.access === true ? 'Закрити' : 'Відкрити';
 
     wrapper.insertAdjacentHTML(
       'beforeend',
@@ -56,7 +56,7 @@ function renderGroups(start, groupsData, container) {
             <span></span>
             <span></span>
             <div class="setting-groups">
-              <p>${textAccess}</p>
+              <p>${textAccess} доступ</p>
               <p>Видалити</p>
             </div>
           </label>
