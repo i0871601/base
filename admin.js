@@ -26,11 +26,18 @@ function renderGroups(start, groupsData, container) {
   if (!container) return;
   if (start) container.innerHTML = '';
   if (getComputedStyle(container).justifyContent !== 'flex-start') container.style.justifyContent = 'flex-start';
+  let wrapper = container.querySelector('div.frame-wrapper-content');
+  if (!wrapper) {
+    container.insertAdjacentHTML(
+      'beforeend',
+      `<div class="frame-wrapper-content"></div>`
+    );
+  }
 
   const list = Array.isArray(groupsData) ? groupsData : groupsData ? [groupsData] : [];
   list.forEach((el) => {
     if (!el?.name) return;
-    container.insertAdjacentHTML(
+    wrapper.insertAdjacentHTML(
       'beforeend',
       `
         <input type="radio" name="frame" class="input">
