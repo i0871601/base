@@ -301,6 +301,6 @@
 #groups .frame-content .frame-wrapper-content > .input:checked + .div-group {
     border-left-color: var(--color-accent);
 }
-.div-group > .input:checked ~ .input-setting .setting-groups {
-    
+.div-group .input:checked ~ .input-setting .setting-groups {
+
 }
