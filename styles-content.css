@@ -9,7 +9,7 @@
     align-items: center;
     color: var(--color-accent-dark);
     opacity: 1;
-    transition: opacity 0.7s ease-in-out, filter 0.7s ease-in-out;
+    transition: opacity 0.5s ease-in-out, filter 0.5s ease-in-out;
 }
 
 .content {
@@ -26,21 +26,12 @@
     min-width: 17rem;
     max-width: 25rem;
     border-right: 0.15rem solid var(--fon-color-2-shadow);
-    transition: min-width 0.7s ease-in-out, 
-        max-width 0.7s ease-in-out, 
-        width 0.7s ease-in-out, 
-        padding 0.7s ease-in-out, 
-        border 0.7s ease-in-out;
 }
 
 #materials {
     flex: 1 1 auto;
     min-width: 17rem;
     border-right: 0.15rem solid transparent;
-    transition: min-width 0.7s ease-in-out,  
-        width 0.7s ease-in-out, 
-        padding 0.7s ease-in-out, 
-        border 0.7s ease-in-out;
 }
 .title {
     width: 100%;
@@ -69,7 +60,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: border 0.7s ease-in-out, background-color 0.7s ease-in-out;
+    transition: border 0.5s ease-in-out, background-color 0.5s ease-in-out;
 }
 .title #label-add-group span {
     width: 1rem;
@@ -77,7 +68,7 @@
     border-radius: 0.15rem;
     background-color: var(--fon-color-2-shadow);
     transform: rotate(0deg);
-    transition: background-color 0.7s ease-in-out, transform 0.7s ease-in-out;
+    transition: background-color 0.5s ease-in-out, transform 0.5s ease-in-out;
 }
 .title #label-add-group span:last-child {
     height: 1rem;
@@ -130,14 +121,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.7s ease-in-out, border 0.7s ease-in-out;
+    transition: background-color 0.5s ease-in-out, border 0.5s ease-in-out;
 }
 #add-groups-form label span {
     width: 1rem;
     height: 0.15rem;
     border-radius: 0.15rem;
     background-color: var(--color-accent);
-    transition: background-color 0.7s ease-in-out;
+    transition: background-color 0.5s ease-in-out;
 }
 #add-groups-form label span:last-child {
     height: 1rem;
@@ -225,7 +216,7 @@
     border: 0.01rem solid var(--fon-color-2-shadow);
     border-left-width: 0.5rem;
     cursor: pointer;
-    transition: border 0.5s ease-in-out;
+    transition: border 0.4s ease-in-out;
 }
 .title-content-group {
     width: 100%;
@@ -234,7 +225,7 @@
     flex-wrap: wrap;
     padding: 0 2rem 0 0;
 }
-.title-content-group p:first-child {
+.title-content-group .name-group {
     flex: 0 0 100%;
     width: 100%;
     min-width: 0;
@@ -252,7 +243,8 @@
     opacity: 0.5;
 }
 .title-content-group .key .icons-copy {
- 
+    height: 100%;
+    aspect-ratio: 1 / 1;
 }
 .title-content-group .key .icons-copy span {
     
@@ -293,7 +285,7 @@
     opacity: 0;
     pointer-events: none;
     cursor: auto;
-    transition: opacity 0.5s ease-in-out;
+    transition: opacity 0.4s ease-in-out;
 }
 .setting-groups label {
     position: absolute;
@@ -307,7 +299,7 @@
 .setting-groups p {
     opacity: 0.7;
     cursor: pointer;
-    transition: opacity 0.5s ease-in-out;
+    transition: opacity 0.4s ease-in-out;
 }
 
 .title #label-add-group:hover {
