@@ -245,14 +245,22 @@
     margin-right: 0.5rem;
 }
 .div-group .title-content-group span {
-    width: 1rem;
-    height: 1.2rem;
-    border: 0.1rem solid var(--fon-color-2-shadow);
-    border-radius: 0.3rem;
+    color: var(--fon-color);
+    opacity: 0.5;
+    margin-right: 0.8rem;
 }
 .div-group .title-content-group span::before {
     content: '';
     display: block;
+    width: 0.9rem;
+    aspect-ratio: 1 / 1;
+    border: 0.1rem solid var(--fon-color-2-shadow);
+    border-radius: 0.3rem;
+    box-sizing: border-box;
+    top: 0.17rem;
+    right: 0.15rem;
+    position: absolute;
+    background-color: var(--fon-color-2);
 }
 
 
