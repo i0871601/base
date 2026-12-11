@@ -49,7 +49,10 @@ function renderGroups(start, groupsData, container) {
             <p class="name-group">${el.name}</p>
             <div class="key">
               <p>${el.key}</p>
-              <span class="copy-key"></span>
+              <div class="icons-copy">
+                <span></span>
+                <span></span>
+              </div>
             </div>
           </div>
           <input type="radio" name="on-off-setting-groups" id="on-setting-${el.id}" class="input">
