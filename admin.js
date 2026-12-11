@@ -32,7 +32,7 @@ function renderGroups(start, groupsData, container) {
     container.insertAdjacentHTML(
       'beforeend',
       `
-        <input type="radio" name="radio-groups" class="input">
+        <input type="radio" name="frame" class="input">
         <div class="div-group">
           <p>${el.name}</p>
         </div>
@@ -103,8 +103,7 @@ function initApp (start, mapData) {
 
     divMainContent.insertAdjacentHTML(
         'afterbegin',
-        `<input type="radio" name="menu" id="input-group" class="input" checked>
-        <input type="radio" name="menu" id="input-material" class="input">
+        `<input type="radio" name="frame" id="input-group" class="input" checked>
         
         <input type="checkbox" id="input-add-groups" class="input">
         <input type="checkbox" id="input-add-material" class="input">`
