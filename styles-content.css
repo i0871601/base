@@ -250,6 +250,10 @@
     border: 0.1rem solid var(--fon-color-2-shadow);
     border-radius: 0.3rem;
 }
+.div-group .title-content-group span::before {
+    content: '';
+    display: block;
+}
 
 
 .div-group .input-setting {
