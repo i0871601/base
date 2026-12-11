@@ -177,8 +177,11 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 2rem 0 0 0;
     flex-direction: column;
+    margin: 1rem 0 0 0;
+    padding: 1rem 0 0 0;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 .frame-content p {
     margin: 0;
