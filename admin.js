@@ -46,7 +46,7 @@ function renderGroups(start, groupsData, container) {
         <input type="radio" name="frame" id="input-div-${el.id}" class="input">
         <label for="input-div-${el.id}" class="div-group">
           <div class="title-content-group">
-            <p>${el.name}</p>
+            <p class="name-group">${el.name}</p>
             <div class="key">
               <p>${el.key}</p>
               <span class="copy-key"></span>
