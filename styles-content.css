@@ -239,10 +239,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.div-group .title-content-group p:nth-of-type(2) {
-    color: var(--fon-color);
-    opacity: 0.5;
-    margin-right: 0.5rem;
+.div-group .title-content-group .key {
+    
 }
 .div-group .title-content-group span {
     color: var(--fon-color);
