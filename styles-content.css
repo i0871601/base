@@ -221,6 +221,8 @@
     border-radius: 0.5rem;
     border: 0.01rem solid var(--fon-color-2-shadow);
     border-left-width: 0.5rem;
+    cursor: pointer;
+    transition: border 0.5s ease-in-out;
 }
 
 
@@ -255,5 +257,5 @@
 }
 
 #groups .frame-content .frame-wrapper-content > .input:checked + .div-group {
-    
+    border-left-color: var(--color-accent);
 }
