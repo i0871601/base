@@ -213,9 +213,14 @@
 .div-group {
     width: 100%;
     height: min-content;
+    padding: 0.3rem 0.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background-color: var(--fon-color-2);
+    border-radius: 0.5rem;
+    border: 0.01rem solid var(--fon-color-2-shadow);
+    border-left-width: 0.5rem;
 }
 
 
@@ -247,4 +252,8 @@
 #input-add-groups:checked ~ #groups .title #label-add-group span {
     transform: rotate(45deg);
     background-color: var(--fon-color-3);
+}
+
+#groups .frame-content .frame-wrapper-content > .input:checked + .div-group {
+    
 }
