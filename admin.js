@@ -44,7 +44,7 @@ function renderGroups(start, groupsData, container) {
         <input type="radio" name="frame" id="input-div-${el.id}" class="input">
         <label for="input-div-${el.id}" class="div-group">
           <p>${el.name}</p>
-          
+
         </label>
       `
     );
@@ -168,7 +168,7 @@ function initApp (start, mapData) {
     );
 
     if (Array.isArray(mapData) && mapData.length > 0) {
-        //adminAddMaterial(titleMaterial, frameContentMaterial);
+        adminAddMaterial(titleMaterial, frameContentMaterial);
         renderGroups(start, mapData, frameContentGroups);
     } else {
         frameContentMaterial.insertAdjacentHTML (
