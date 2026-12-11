@@ -143,7 +143,7 @@ function initApp (start, mapData) {
             <span>
           </div>
         <span>
-      </label>`
+       </label>`
     );
 
     const frameContentGroups = document.querySelector('#groups .frame-content');
