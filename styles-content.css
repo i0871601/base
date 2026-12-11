@@ -242,7 +242,30 @@
 }
 .div-group .input-setting .setting-groups {
     position: absolute;
-    display: none;
+    display: flex;
+    flex-direction: column;
+    top: 1.5rem;
+    right: -0.3rem;
+    width: min-content;
+    height: min-content;
+    gap: 0.5rem;
+    font-size: 1rem;
+    white-space: nowrap;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--fon-color-2);
+    box-shadow: 0 0 0.3rem var(--fon-color-2-shadow);
+    z-index: 3;
+    opacity: 0;
+}
+.div-group .input-setting .setting-groups label {
+    position: absolute;
+    top: -1.5rem;
+    right: 0.3rem;
+    width: 0.5rem;
+    height: 1rem;
+    display: flex;
+    cursor: pointer;
 }
 
 .title #label-add-group:hover {
@@ -277,4 +300,7 @@
 
 #groups .frame-content .frame-wrapper-content > .input:checked + .div-group {
     border-left-color: var(--color-accent);
+}
+.div-group > .input:checked ~ .input-setting .setting-groups {
+    
 }
