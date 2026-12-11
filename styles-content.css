@@ -239,11 +239,16 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
-.div-group .title-content-group p:last-child {
-
+.div-group .title-content-group p:nth-of-type(2) {
+    color: var(--fon-color);
+    opacity: 0.5;
+    margin-right: 0.5rem;
 }
 .div-group .title-content-group span {
-
+    width: 1rem;
+    height: 1.2rem;
+    border: 0.1rem solid var(--fon-color-2-shadow);
+    border-radius: 0.3rem;
 }
 
 
@@ -294,6 +299,7 @@
 }
 .div-group .input-setting .setting-groups p {
     opacity: 0.7;
+    cursor: pointer;
     transition: opacity 0.5s ease-in-out;
 }
 
