@@ -38,13 +38,23 @@ function renderGroups(start, groupsData, container) {
   const list = Array.isArray(groupsData) ? groupsData : groupsData ? [groupsData] : [];
   list.forEach((el) => {
     if (!el?.name) return;
+    const textAccess = el.access === 1 ? 'Закрити' : 'Відкрити';
+
     wrapper.insertAdjacentHTML(
       'beforeend',
       `
         <input type="radio" name="frame" id="input-div-${el.id}" class="input">
         <label for="input-div-${el.id}" class="div-group">
-          <p>${el.name}</p>
-
+          <div class="title-content-group">
+            <p>${el.name}</p>
+            <P class="key">${el.key}</p>
+            <span class="copy-key"></span>
+          </div>
+          <input type="radio" name="on-off-setting" id="on-setting-${el.id}" class="input-setting">
+          <div class="setting-groups">
+            <p>${textAccess}</p>
+            <p>Видалити</p>
+          </div>
         </label>
       `
     );
@@ -122,7 +132,9 @@ function initApp (start, mapData) {
         `<input type="radio" name="frame" id="input-group" class="input" checked>
         
         <input type="checkbox" id="input-add-groups" class="input">
-        <input type="checkbox" id="input-add-material" class="input">`
+        <input type="checkbox" id="input-add-material" class="input">
+        
+        <input type="radio" name="on-off-setting-groups" id="off-setting-groups" class="input">`
     );
 
     divMaterial.insertAdjacentHTML(
