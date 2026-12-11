@@ -56,6 +56,7 @@ function renderGroups(start, groupsData, container) {
             <span></span>
             <span></span>
             <div class="setting-groups">
+              <label for="off-setting-groups"></label>
               <p>${textAccess} доступ</p>
               <p>Видалити</p>
             </div>
