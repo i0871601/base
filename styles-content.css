@@ -240,9 +240,13 @@
     text-overflow: ellipsis;
 }
 .div-group .title-content-group .key {
-    
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    color: var(--fon-color);
+    opacity: 0.7;
 }
-.div-group .title-content-group span {
+.div-group .title-content-group .key .copy-key {
     color: var(--fon-color);
     opacity: 0.5;
     margin-right: 0.8rem;
