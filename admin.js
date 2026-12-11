@@ -55,11 +55,11 @@ function renderGroups(start, groupsData, container) {
             <span></span>
             <span></span>
             <span></span>
+            <div class="setting-groups">
+              <p>${textAccess}</p>
+              <p>Видалити</p>
+            </div>
           </label>
-          <div class="setting-groups">
-            <p>${textAccess}</p>
-            <p>Видалити</p>
-          </div>
         </label>
       `
     );
