@@ -183,10 +183,11 @@ function initApp (start, mapData) {
        </label>`
     );
 
-    divMaterial.insertAdjacentHTML(
+    divMainContent.insertAdjacentHTML(
       'beforeend',
       `<input type="checkbox" id="on-off-notification" class="input">
        <div id="notification">
+        <p>x_x</p>
         <p id="text-notification"></p>
        </div>`
     );
