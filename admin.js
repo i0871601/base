@@ -81,8 +81,10 @@ function initGroupSettings(container, wrapper) {
 
       const groupId = accessEl.dataset.id;
       const currentAccess = Number(accessEl.dataset.access);
-      if (!groupId || (currentAccess !== 0 && currentAccess !== 1)) return;
-
+      if (!groupId || (currentAccess !== 0 && currentAccess !== 1)) {
+        console.log('2');
+        return;
+      }
       const response = await sendApiRequest({
         action: 'accessGroup',
         groupId,
