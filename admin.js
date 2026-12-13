@@ -27,27 +27,7 @@ function resetInput_2(elCheckbox, elInput, message = '') {
   status(false, Boolean(message), message, elCheckbox, elInput);
 }
 
-
-/*function initCopyKey(container, wrapper) {
-  if (!container.contains(wrapper)) return;
-
-  container.addEventListener('click', async (event) => {
-    const copyDiv = event.target.closest('div.key');
-    if (!copyDiv || !container.contains(copyDiv)) return;
-    event.preventDefault();
-
-    const copyBtn = event.target.closest('.icons-copy');
-    if (!copyBtn || !copyDiv.contains(copyBtn)) return;
-
-    const key = copyBtn.dataset.key;
-    if (!key) return;
-
-    await navigator.clipboard.writeText(key);
-
-    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
-    if (!isTouchDevice) status('', true, 'Скопійовано', '', '');
-  });
-}*/
+//Функція копіювання ключа доступу
 function initCopyKey(container, wrapper) {
   if (!container.contains(wrapper)) return;
   container.addEventListener('click', async (event) => {
@@ -68,6 +48,7 @@ function initCopyKey(container, wrapper) {
   });
 }
 
+//Функція для управління настройками групи
 function initGroupSettings(container, wrapper) {
   if (!container.contains(wrapper)) return;
 
