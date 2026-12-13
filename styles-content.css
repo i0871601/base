@@ -322,6 +322,14 @@
     transition: opacity 0.4s ease-in-out;
 }
 
+
+#notification {
+
+}
+#notification p {
+
+}
+
 .title #label-add-group:hover {
     border-color: var(--color-accent-dark);
 }
@@ -365,4 +373,8 @@
 .div-group .input:checked ~ .input-setting .setting-groups {
     opacity: 1;
     pointer-events: auto;
+}
+
+#on-off-notification:checked ~ #notification {
+    
 }
