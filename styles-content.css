@@ -394,3 +394,24 @@
 #on-off-notification:checked ~ #notification {
     opacity: 1;
 }
+
+
+@media (orientation: portrait) {
+  .content {
+    min-width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+    height: 100% !important;
+    border: none !important;
+  }
+
+  #material {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #input-group:checked ~ #material {
+    opacity: 0;
+  }
+}
