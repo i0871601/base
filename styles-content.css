@@ -331,9 +331,10 @@
     width: min-content;
     min-height: 1rem;
     height: min-content;
-    background-color: var(--fon-color-2);
-    border: 0.01rem solid var(--fon-color-2-shadow);
-    border-radius: 0.5rem;
+    background-color: var(--fon-color);
+    box-shadow: 0 0 0.1rem var(--fon-color-2-shadow);
+    color: var(--fon-color-3);
+    border-radius: 5rem;
     display: flex;
     flex-direction: row;
     align-items: center;
