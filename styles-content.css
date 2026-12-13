@@ -96,7 +96,7 @@
     background: transparent;
     border: none;
     outline: none;
-    box-shadow: 0 0 0.3rem var(--fon-color-2-shadow);
+    border: 0.01rem solid var(--fon-color-2-shadow);
     border-radius: 0.5rem;
     height: calc(2.6rem - 0.6rem);
     width: calc(100% - 0.6rem - 3rem);
@@ -344,9 +344,11 @@
 }
 #notification p {
     margin: 0.5rem 1rem;
+    white-space: nowrap;
 }
 #notification p:first-child {
     color: var(--color-error);
+    font-weight: bold;
     margin: 0.5rem 0 0.5rem 1rem;
 }
 
