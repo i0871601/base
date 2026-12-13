@@ -28,7 +28,7 @@ function resetInput_2(elCheckbox, elInput, message = '') {
 }
 
 
-function initCopyKey(container, wrapper) {
+/*function initCopyKey(container, wrapper) {
   if (!container.contains(wrapper)) return;
 
   container.addEventListener('click', async (event) => {
@@ -44,6 +44,23 @@ function initCopyKey(container, wrapper) {
 
     await navigator.clipboard.writeText(key);
 
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+    if (!isTouchDevice) status('', true, 'Скопійовано', '', '');
+  });
+}*/
+function initCopyKey(container, wrapper) {
+  if (!container.contains(wrapper)) return;
+  container.addEventListener('click', async (event) => {
+    const copyDiv = event.target.closest('div.key');
+    
+    if (!copyDiv || !container.contains(copyDiv)) return;
+    event.preventDefault();
+    
+    const copyText = copyDiv.querySelector('p');
+    const key = copyText?.dataset.key;
+    if (!key) return;
+    
+    await navigator.clipboard.writeText(key);
     const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
     if (!isTouchDevice) status('', true, 'Скопійовано', '', '');
   });
@@ -78,8 +95,8 @@ function renderGroups(start, groupsData, container) {
           <div class="title-content-group">
             <p class="name-group">${el.name}</p>
             <div class="key">
-              <p>${el.key}</p>
-              <div class="icons-copy" data-key="${el.key}">
+              <p data-key="${el.key}">${el.key}</p>
+              <div class="icons-copy">
                 <span></span>
                 <span></span>
               </div>
