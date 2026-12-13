@@ -300,7 +300,8 @@
     padding: 0.5rem;
     border-radius: 0.5rem;
     background-color: var(--fon-color-2);
-    box-shadow: 0 0 0.3rem var(--fon-color-2-shadow);
+    box-shadow: 0 0 0.1rem var(--fon-color-2-shadow);
+    border: 0.01rem solid var(--fon-color-2-shadow);
     z-index: 3;
     opacity: 0;
     pointer-events: none;
