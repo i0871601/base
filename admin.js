@@ -75,7 +75,6 @@ function initGroupSettings(container, wrapper) {
     const accessEl = event.target.closest('.setting-access');
     if (wrapper.contains(accessEl)) {
       event.preventDefault();
-      console.log('1');
       
       if (notificationCheckbox?.checked) return;
 
@@ -91,7 +90,6 @@ function initGroupSettings(container, wrapper) {
         time: session.time,
         token: session.token
       });
-      console.log(response);
 
       if (!response) {
         status('', true, 'Помилка з’єднання з сервером', '', '');
@@ -110,13 +108,14 @@ function initGroupSettings(container, wrapper) {
         return;
       }
 
-      console.log(response);
       const settingRadio = document.getElementById(`on-setting-${groupId}`);
       if (settingRadio) settingRadio.checked = false;
 
       const textAccess = response.access === true ? 'Закрити' : 'Відкрити';
-      accessEl.dataset.access = response.access;
-      accessEl.textContent = `${textAccess} доступ`;
+      setTimeout(() => {
+        accessEl.dataset.access = response.access;
+        accessEl.textContent = `${textAccess} доступ`;
+      }, 1000);
       return;
     }
 
