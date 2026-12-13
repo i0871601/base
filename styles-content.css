@@ -414,7 +414,7 @@
     top: 1rem;
     right: 1rem;
     pointer-events: auto;
-    background-color: var(--color-accent);
+    background-color: var(--fon-color-3);
     height: calc(100% - 2rem) !important;
     min-width: 0;
     max-width: 0;
@@ -429,5 +429,8 @@
   #groups:has(.frame-content input[name="frame"]:checked) ~ #materials {
     max-width: calc(100% - 2rem);
     padding: 0 1rem;
+  }
+  #groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title #label-off-material{
+    display: flex;
   }
 }
