@@ -51,8 +51,10 @@ function resetInput_2(elCheckbox, elInput, message = '') {
 function initCopyKey(container, wrapper) {
   if (!container.contains(wrapper)) return;
   container.addEventListener('click', async (event) => {
+
+    if (notificationCheckbox?.checked) return;
+
     const copyDiv = event.target.closest('div.key');
-    
     if (!copyDiv || !container.contains(copyDiv)) return;
     event.preventDefault();
     
@@ -63,6 +65,62 @@ function initCopyKey(container, wrapper) {
     await navigator.clipboard.writeText(key);
     const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
     if (!isTouchDevice) status('', true, 'Скопійовано', '', '');
+  });
+}
+
+function initGroupSettings(container, wrapper) {
+  if (!container || !wrapper || !container.contains(wrapper)) return;
+
+  container.addEventListener('click', async (event) => {
+    if (notificationCheckbox?.checked) return;
+
+    const accessEl = event.target.closest('.setting-access');
+    if (accessEl && wrapper.contains(accessEl)) {
+      event.preventDefault();
+
+      const groupId = accessEl.dataset.id;
+      const currentAccess = accessEl.dataset.access;
+      if (!groupId || (currentAccess !== '0' && currentAccess !== '1')) return;
+
+      const response = await sendApiRequest({
+        action: 'accessGroup',
+        groupId,
+        access: currentAccess,
+        signature: session.signature,
+        time: session.time,
+        token: session.token
+      });
+
+      if (!response) {
+        status('', true, 'Помилка з’єднання з сервером', '', '');
+        return;
+      }
+
+      if (response.sessionReset) {
+        sessionStorage.clear();
+        session = null;
+        window.location.reload();
+        return;
+      }
+
+      if (!response.success) {
+        status('', true, response.message, '', '');
+        return;
+      }
+
+      const settingRadio = document.getElementById(`on-setting-${groupId}`);
+      if (settingRadio) settingRadio.checked = false;
+
+      const textAccess = typeof response.access === true ? 'Закрити' : 'Відкрити';
+      accessEl.dataset.access = response.access;
+      accessEl.textContent = `${textAccess} доступ`;
+      return;
+    }
+
+    const removeEl = event.target.closest('.setting-remove');
+    if (removeEl && wrapper.contains(removeEl)) {
+      event.preventDefault();
+    }
   });
 }
 
@@ -80,6 +138,7 @@ function renderGroups(start, groupsData, container) {
     );
     wrapper = container.querySelector('div.frame-wrapper-content');
     initCopyKey(container, wrapper);
+    initGroupSettings(container, wrapper);
   }
 
   const list = Array.isArray(groupsData) ? groupsData : groupsData ? [groupsData] : [];
@@ -108,9 +167,9 @@ function renderGroups(start, groupsData, container) {
             <span></span>
             <span></span>
             <div class="setting-groups">
-              <label for="off-setting-groups"></label>
-              <p>${textAccess} доступ</p>
-              <p>Видалити</p>
+              <label for="off-setting-groups" class="label-off-setting"></label>
+              <p class="setting-access" data-id="${el.id}" data-access="${el.access}">${textAccess} доступ</p>
+              <p class="setting-remove" data-id="${el.id}" data-key="${el.key}">Видалити</p>
             </div>
           </label>
         </label>
