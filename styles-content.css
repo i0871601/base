@@ -353,10 +353,10 @@
     transition: opacity 0.5s ease-in-out;
 }
 
-.title #label-add-group:hover {
+.title .label-add:hover {
     border-color: var(--color-accent-dark);
 }
-.title #label-add-group:hover span{
+.title .label-add:hover span{
     background-color: var(--color-accent-dark);
 }
 #input-add-groups:checked ~ #groups .title #label-add-group:hover span{
@@ -375,13 +375,6 @@
 }
 .setting-groups p:hover {
     opacity: 1;
-}
-
-#groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title #label-add-materials:hover {
-    border-color: var(--color-accent-dark);
-}
-#groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title #label-add-materials:hover span {
-    background-color: var(--color-accent-dark);
 }
 
 
