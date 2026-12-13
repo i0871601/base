@@ -71,7 +71,6 @@ function initGroupSettings(container, wrapper) {
         time: session.time,
         token: session.token
       });
-      console.log(response);
 
       if (!response) {
         status('', true, 'Помилка з’єднання з сервером', '', '');
