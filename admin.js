@@ -1,3 +1,6 @@
+let notificationCheckbox = null;
+let notificationText = null;
+
 function status (value, error, message, elCheckbox, elInput) {
   elCheckbox.checked = value;
   elCheckbox.disabled = value;
@@ -5,15 +8,15 @@ function status (value, error, message, elCheckbox, elInput) {
 
   if (!error) return;
 
-  //valueEl.errorToggleEl.checked = true;
-  //valueEl.errorText.textContent = message;
+  notificationCheckbox.checked = true;
+  notificationText.textContent = message;
 
-  /*setTimeout(() => {
-    valueEl.errorToggleEl.checked = false;
+  setTimeout(() => {
+    notificationCheckbox.checked = false;
     setTimeout(() => {
-      valueEl.errorText.textContent = 'невірний код доступу';
+      notificationText.textContent = '';
     }, 1000);
-  }, 2000);*/
+  }, 2000);
 }
 
 function resetInput_2(elCheckbox, elInput, message = '') {
@@ -88,7 +91,7 @@ function listenFormAddGroup(elForm, elInput, checkbox, onOffForm, frameContentGr
 
     const nameGroups = elInput.value.trim();
     if (!nameGroups) {
-      status(false, false, 'введіть назву групи', checkbox, elInput);
+      status(false, true, 'Назву групи пуста. Введіть назву', checkbox, elInput);
       return;
     }
 
@@ -124,7 +127,7 @@ function listenFormAddGroup(elForm, elInput, checkbox, onOffForm, frameContentGr
     }
 
     console.log(newGroup.message || 'Не вдалося додати групу');
-    status(false, false, '', checkbox, elInput);
+    status(false, true, newGroup.message, checkbox, elInput);
   });
 
   checkbox.addEventListener('change', () => {
@@ -161,7 +164,7 @@ function initApp (start, mapData) {
                     <input type="checkbox" id="send-create-name-group" class="input">
                     <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
                     
-                    <label for="send-create-name-group">
+                    <label for="send-create-name-group" class="label-add-name-group">
                         <span></span>
                         <span></span>
                     </label>
@@ -179,6 +182,17 @@ function initApp (start, mapData) {
           <span></span>
        </label>`
     );
+
+    divMaterial.insertAdjacentHTML(
+      'beforeend',
+      `<input type="checkbox" id="on-off-notification" class="input">
+       <div id="notification">
+        <p id="text-notification"></p>
+       </div>`
+    );
+
+    notificationCheckbox = divMainContent.querySelector('#on-off-notification');
+    notificationText = divMainContent.querySelector('#text-notification');
 
     const frameContentGroups = document.querySelector('#groups .frame-content');
 
