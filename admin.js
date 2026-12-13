@@ -110,6 +110,7 @@ function initGroupSettings(container, wrapper) {
         return;
       }
 
+      console.log(response);
       const settingRadio = document.getElementById(`on-setting-${groupId}`);
       if (settingRadio) settingRadio.checked = false;
 
