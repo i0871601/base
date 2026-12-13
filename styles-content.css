@@ -346,11 +346,6 @@
     margin: 0.5rem 1rem;
     white-space: nowrap;
 }
-#notification p:first-child {
-    color: var(--color-error);
-    font-weight: bold;
-    margin: 0.5rem 0 0.5rem 1rem;
-}
 
 .title #label-add-group:hover {
     border-color: var(--color-accent-dark);
