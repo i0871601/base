@@ -80,11 +80,9 @@ function initGroupSettings(container, wrapper) {
       if (notificationCheckbox?.checked) return;
 
       const groupId = accessEl.dataset.id;
-      const currentAccess = Number(accessEl.dataset.access);
-      if (!groupId || (currentAccess !== 0 && currentAccess !== 1)) {
-        console.log('2');
-        return;
-      }
+      const currentAccess = accessEl.dataset.access;
+      if (!groupId) return;
+
       const response = await sendApiRequest({
         action: 'accessGroup',
         groupId,
@@ -115,9 +113,9 @@ function initGroupSettings(container, wrapper) {
       const settingRadio = document.getElementById(`on-setting-${groupId}`);
       if (settingRadio) settingRadio.checked = false;
 
-      const nextAccess = Number(response.access);
-      accessEl.dataset.access = String(nextAccess);
-      accessEl.textContent = `${nextAccess === 1 ? 'Закрити' : 'Відкрити'} доступ`;
+      const textAccess = response.access === true ? 'Закрити' : 'Відкрити';
+      accessEl.dataset.access = response.access;
+      accessEl.textContent = `${textAccess} доступ`;
       return;
     }
 
