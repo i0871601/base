@@ -400,18 +400,24 @@
   .content {
     min-width: 100% !important;
     max-width: 100% !important;
-    flex: none !important;
     height: 100% !important;
+    flex: none !important;
     border: none !important;
   }
 
-  #material {
+  #materials {
     position: absolute;
-    opacity: 0;
+    pointer-events: auto;
+    background-color: var(--color-accent);
+    height: calc(100% - 2rem) !important;
+    min-width: calc(100% - 2rem) !important;
+    max-width: calc(100% - 2rem) !important;
     pointer-events: none;
+    z-index: 11;
   }
 
-  #input-group:checked ~ #material {
+  #input-group:checked ~ #materials {
     opacity: 0;
+    pointer-events: none;
   }
 }
