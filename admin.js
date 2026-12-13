@@ -33,8 +33,12 @@ function initCopyKey(container, wrapper) {
 
   container.addEventListener('click', async (event) => {
     const copyBtn = event.target.closest('div.icons-copy');
+    const textKey = event.target.closest('p');
     if (!copyBtn || !container.contains(copyBtn)) return;
-    event.preventDefault();
+    if (textKey && !copyBtn) {
+      event.preventDefault();
+      return;
+    }
 
     const key = copyBtn.dataset.key;
     if (!key) return;
