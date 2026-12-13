@@ -325,13 +325,15 @@
 
 #notification {
     position: absolute;
-    right: 0;
-    bottom: 0;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 4;
     min-width: 10rem;
     width: min-content;
     min-height: 1rem;
     height: min-content;
-    background-color: var(--color-error);
+    background-color: var(--fon-color-2);
+    border: 0.01rem solid var(--fon-color-2-shadow);
     border-radius: 0.5rem;
     display: flex;
     flex-direction: row;
@@ -342,6 +344,10 @@
 }
 #notification p {
     margin: 0.5rem 1rem;
+}
+#notification p:first-child {
+    color: var(--color-error);
+    margin: 0.5rem 0 0.5rem 1rem;
 }
 
 .title #label-add-group:hover {
