@@ -2,9 +2,11 @@ let notificationCheckbox = null;
 let notificationText = null;
 
 function status (value, error, message, elCheckbox, elInput) {
-  elCheckbox.checked = value;
-  elCheckbox.disabled = value;
-  elInput.readOnly = value;
+  if (value !== '' && elCheckbox && elInput) {
+    elCheckbox.checked = value;
+    elCheckbox.disabled = value;
+    elInput.readOnly = value;
+  }
 
   if (!error) return;
 
@@ -25,9 +27,27 @@ function resetInput_2(elCheckbox, elInput, message = '') {
   status(false, Boolean(message), message, elCheckbox, elInput);
 }
 
+
+function initCopyKey(container, wrapper) {
+  if (!container.contains(wrapper)) return;
+
+  container.addEventListener('click', async (event) => {
+    const copyBtn = event.target.closest('div.icons-copy');
+    if (!copyBtn || !container.contains(copyBtn)) return;
+
+    const key = copyBtn.dataset.key;
+    if (!key) return;
+
+    await navigator.clipboard.writeText(key);
+    status('', true, 'Скопійовано', '', '');
+  });
+}
+
 function renderGroups(start, groupsData, container) {
   if (!container) return;
-  if (start) container.innerHTML = '';
+  if (start) {
+    container.innerHTML = '';
+  }
   if (getComputedStyle(container).justifyContent !== 'flex-start') container.style.justifyContent = 'flex-start';
   let wrapper = container.querySelector('div.frame-wrapper-content');
   if (!wrapper) {
@@ -36,6 +56,7 @@ function renderGroups(start, groupsData, container) {
       '<div class="frame-wrapper-content"></div>'
     );
     wrapper = container.querySelector('div.frame-wrapper-content');
+    initCopyKey(container, wrapper);
   }
 
   const list = Array.isArray(groupsData) ? groupsData : groupsData ? [groupsData] : [];
@@ -52,7 +73,7 @@ function renderGroups(start, groupsData, container) {
             <p class="name-group">${el.name}</p>
             <div class="key">
               <p>${el.key}</p>
-              <div class="icons-copy">
+              <div class="icons-copy" data-key="${el.key}">
                 <span></span>
                 <span></span>
               </div>
@@ -78,7 +99,7 @@ function renderGroups(start, groupsData, container) {
 function adminAddMaterial(titleMaterial, frameContentMaterial) {
   titleMaterial.insertAdjacentHTML(
     'beforeend',
-    `<label for="input-add-material> id="label-add-materials" class="label-add">
+    `<label for="input-add-material id="label-add-materials" class="label-add">
       <span></span>
       <span></span>
     </label>`
