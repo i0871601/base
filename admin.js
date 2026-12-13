@@ -208,7 +208,6 @@ function initApp (start, mapData) {
       'beforeend',
       `<input type="checkbox" id="on-off-notification" class="input">
        <div id="notification">
-        <p>x_x</p>
         <p id="text-notification"></p>
        </div>`
     );
