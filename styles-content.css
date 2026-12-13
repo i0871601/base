@@ -353,10 +353,10 @@
     transition: opacity 0.5s ease-in-out;
 }
 
-.title .label-add-group:hover {
+.title #label-add-group:hover {
     border-color: var(--color-accent-dark);
 }
-.title .label-add-group:hover span{
+.title #label-add-group:hover span{
     background-color: var(--color-accent-dark);
 }
 #input-add-groups:checked ~ #groups .title #label-add-group:hover span{
