@@ -375,10 +375,10 @@
     opacity: 1;
 }
 
-#groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title .label-add-materials:hover {
+#groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title #label-add-materials:hover {
     border-color: var(--color-accent-dark);
 }
-#groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title .label-add-materials:hover span {
+#groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title #label-add-materials:hover span {
     background-color: var(--color-accent-dark);
 }
 
@@ -408,7 +408,7 @@
     opacity: 0.5;
 }
 
-#groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title .label-add-materials {
+#groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title #label-add-materials {
     pointer-events: auto;
 }
 
