@@ -237,19 +237,17 @@
     display: flex;
     gap: 0.5rem;
     align-items: center;
+    cursor: pointer;
 }
 .title-content-group .key p {
     color: var(--fon-color);
     opacity: 0.5;
-    user-select: text;
-    -webkit-user-select: text;
 }
 .title-content-group .key .icons-copy {
     height: 80%;
     aspect-ratio: 1 / 1;
     display: flex;
     position: relative;
-    cursor: pointer;
 }
 .title-content-group .key .icons-copy span {
     display: block;
