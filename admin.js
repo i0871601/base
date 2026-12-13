@@ -69,12 +69,14 @@ function initCopyKey(container, wrapper) {
 }
 
 function initGroupSettings(container, wrapper) {
-  if (!container || !wrapper || !container.contains(wrapper)) return;
+  if (!container.contains(wrapper)) return;
 
   container.addEventListener('click', async (event) => {
     const accessEl = event.target.closest('.setting-access');
-    if (accessEl && wrapper.contains(accessEl)) {
+    if (wrapper.contains(accessEl)) {
       event.preventDefault();
+      console.log('1');
+      
       if (notificationCheckbox?.checked) return;
 
       const groupId = accessEl.dataset.id;
