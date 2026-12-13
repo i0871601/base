@@ -241,8 +241,6 @@
 .title-content-group .key p {
     color: var(--fon-color);
     opacity: 0.5;
-    user-select: text;
-    -webkit-user-select: text;
 }
 .title-content-group .key .icons-copy {
     height: 80%;
