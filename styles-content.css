@@ -349,6 +349,8 @@
 
 .title #label-add-materials {
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
 }
 
 .title .label-add-group:hover {
@@ -410,6 +412,7 @@
 
 #groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title #label-add-materials {
     pointer-events: auto;
+    opacity: 1;
 }
 
 
