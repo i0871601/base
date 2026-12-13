@@ -72,15 +72,14 @@ function initGroupSettings(container, wrapper) {
   if (!container || !wrapper || !container.contains(wrapper)) return;
 
   container.addEventListener('click', async (event) => {
-    if (notificationCheckbox?.checked) return;
-
     const accessEl = event.target.closest('.setting-access');
     if (accessEl && wrapper.contains(accessEl)) {
       event.preventDefault();
+      if (notificationCheckbox?.checked) return;
 
       const groupId = accessEl.dataset.id;
-      const currentAccess = accessEl.dataset.access;
-      if (!groupId || (currentAccess !== '0' && currentAccess !== '1')) return;
+      const currentAccess = Number(accessEl.dataset.access);
+      if (!groupId || (currentAccess !== 0 && currentAccess !== 1)) return;
 
       const response = await sendApiRequest({
         action: 'accessGroup',
@@ -111,15 +110,16 @@ function initGroupSettings(container, wrapper) {
       const settingRadio = document.getElementById(`on-setting-${groupId}`);
       if (settingRadio) settingRadio.checked = false;
 
-      const textAccess = typeof response.access === true ? 'Закрити' : 'Відкрити';
-      accessEl.dataset.access = response.access;
-      accessEl.textContent = `${textAccess} доступ`;
+      const nextAccess = Number(response.access);
+      accessEl.dataset.access = String(nextAccess);
+      accessEl.textContent = `${nextAccess === 1 ? 'Закрити' : 'Відкрити'} доступ`;
       return;
     }
 
     const removeEl = event.target.closest('.setting-remove');
     if (removeEl && wrapper.contains(removeEl)) {
       event.preventDefault();
+      if (notificationCheckbox?.checked) return;
     }
   });
 }
