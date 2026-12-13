@@ -122,7 +122,7 @@ function renderGroups(start, groupsData, container) {
 function adminAddMaterial(titleMaterial, frameContentMaterial) {
   titleMaterial.insertAdjacentHTML(
     'beforeend',
-    `<label for="input-add-material id="label-add-materials" class="label-add">
+    `<label for="input-add-material" id="label-add-materials" class="label-add">
       <span></span>
       <span></span>
     </label>`
