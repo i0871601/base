@@ -32,14 +32,18 @@ function initCopyKey(container, wrapper) {
   if (!container.contains(wrapper)) return;
 
   container.addEventListener('click', async (event) => {
-    const copyBtn = event.target.closest('div.key');
-    if (!copyBtn || !container.contains(copyBtn)) return;
+    const copyDiv = event.target.closest('div.key');
+    if (!copyDiv || !container.contains(copyDiv)) return;
     event.preventDefault();
+
+    const copyBtn = event.target.closest('.icons-copy');
+    if (!copyBtn || !copyDiv.contains(copyBtn)) return;
 
     const key = copyBtn.dataset.key;
     if (!key) return;
 
     await navigator.clipboard.writeText(key);
+
     const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
     if (!isTouchDevice) status('', true, 'Скопійовано', '', '');
   });
@@ -73,7 +77,7 @@ function renderGroups(start, groupsData, container) {
         <label for="input-div-${el.id}" class="div-group">
           <div class="title-content-group">
             <p class="name-group">${el.name}</p>
-            <div class="key" data-key="${el.key}">
+            <div class="key">
               <p>${el.key}</p>
               <div class="icons-copy" data-key="${el.key}">
                 <span></span>
