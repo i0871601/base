@@ -232,9 +232,6 @@ function initApp (start, mapData) {
         'afterbegin',
         `<input type="radio" name="frame" id="input-group" class="input" checked>
         
-        <input type="checkbox" id="input-add-groups" class="input">
-        <input type="checkbox" id="input-add-material" class="input">
-        
         <input type="radio" name="on-off-setting-groups" id="off-setting-groups" class="input">`
     );
 
@@ -243,32 +240,42 @@ function initApp (start, mapData) {
         `<div id="groups" class="content">
             <div class="title">
                 <p>Групи:</p>
-                <label for="input-add-groups" id="label-add-group" class="label-add">
-                    <span></span>
-                    <span></span>
-                </label>
-                <form id="add-groups-form">
-                    <input type="checkbox" id="send-create-name-group" class="input">
-                    <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
-                    
-                    <label for="send-create-name-group" class="label-add-name-group">
-                        <span></span>
-                        <span></span>
-                    </label>
-                </form>
             </div>
             
-            <div class="frame-content"></div>
+            <div class="frame-content">
+              <input type="radio" name="frame" id="on-create-group" class="input">
+              <label for="on-create-group" class="div-group">
+                <div id="text-button">
+                  <p>Додати групу</p>
+                  <div class="icon-copy">
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+                <form id="add-groups-form">
+                  <input type="checkbox" id="send-create-name-group" class="input">
+                  <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
+                  <label for="send-create-name-group" class="label-add-name-group">
+                    <span></span>
+                    <span></span>
+                  </label>
+                  <label for="on-create-group" id="off-create-group">
+                    <span></span>
+                    <span></span>
+                  </label>
+                </form> 
+              </label>
+            </div>
         </div>`
     );
 
-    titleMaterial.insertAdjacentHTML(
+    /*titleMaterial.insertAdjacentHTML(
       'beforeend',
       `<label for="input-group" id="label-off-material">
           <span></span>
           <span></span>
        </label>`
-    );
+    );*/
 
     divMainContent.insertAdjacentHTML(
       'beforeend',
@@ -287,17 +294,12 @@ function initApp (start, mapData) {
         document.getElementById('add-groups-form'),
         document.getElementById('create-name-group'),
         document.getElementById('send-create-name-group'),
-        document.getElementById('input-add-groups'),
+        document.getElementById('on-create-group'),
         frameContentGroups
     );
 
     if (Array.isArray(mapData) && mapData.length > 0) {
         adminAddMaterial(titleMaterial, frameContentMaterial);
         renderGroups(start, mapData, frameContentGroups);
-    } else {
-        frameContentMaterial.insertAdjacentHTML (
-            'afterbegin',
-            `<p>Немає груп</p>`
-        );
     }
 };
