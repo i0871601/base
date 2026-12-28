@@ -108,22 +108,8 @@ function initGroupSettings(container, wrapper) {
   });
 }
 
-function renderGroups(start, groupsData, container) {
-  if (!container) return;
-  if (start) {
-    container.innerHTML = '';
-  }
-  if (getComputedStyle(container).justifyContent !== 'flex-start') container.style.justifyContent = 'flex-start';
-  let wrapper = container.querySelector('div.frame-wrapper-content');
-  if (!wrapper) {
-    container.insertAdjacentHTML(
-      'beforeend',
-      '<div class="frame-wrapper-content"></div>'
-    );
-    wrapper = container.querySelector('div.frame-wrapper-content');
-    initCopyKey(container, wrapper);
-    initGroupSettings(container, wrapper);
-  }
+function renderGroups(groupsData, wrapper) {
+  if (!wrapper) return;
 
   const list = Array.isArray(groupsData) ? groupsData : groupsData ? [groupsData] : [];
   list.forEach((el) => {
@@ -202,7 +188,7 @@ function listenFormAddGroup(elForm, elInput, checkbox, onOffForm, frameContentGr
       console.log(newGroup);
       resetInput_2(checkbox, elInput);
       if (onOffForm) onOffForm.checked = false;
-      renderGroups(false, newGroup.groups, frameContentGroups);
+      renderGroups(newGroup.groups, frameContentGroups);
       return;
     }
 
@@ -243,28 +229,30 @@ function initApp (start, mapData) {
             </div>
             
             <div class="frame-content">
-              <input type="radio" name="frame" id="on-create-group" class="input">
-              <label for="on-create-group" class="div-group">
-                <div id="text-button">
-                  <p>Додати групу</p>
-                  <div class="icon-copy">
-                    <span></span>
-                    <span></span>
+              <div class="frame-wrapper-content">
+                <input type="radio" name="frame" id="on-create-group" class="input">
+                <label for="on-create-group" class="div-group">
+                  <div id="text-button">
+                    <p>Додати групу</p>
+                    <div class="icon-copy">
+                      <span></span>
+                      <span></span>
+                    </div>
                   </div>
-                </div>
-                <form id="add-groups-form">
-                  <input type="checkbox" id="send-create-name-group" class="input">
-                  <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
-                  <label for="send-create-name-group" class="label-add-name-group">
-                    <span></span>
-                    <span></span>
-                  </label>
-                  <label for="on-create-group" id="off-create-group">
-                    <span></span>
-                    <span></span>
-                  </label>
-                </form> 
-              </label>
+                  <form id="add-groups-form">
+                    <input type="checkbox" id="send-create-name-group" class="input">
+                    <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
+                    <label for="send-create-name-group" class="label-add-name-group">
+                      <span></span>
+                      <span></span>
+                    </label>
+                    <label for="on-create-group" id="off-create-group">
+                      <span></span>
+                      <span></span>
+                    </label>
+                  </form> 
+                </label>
+              </div>
             </div>
         </div>`
     );
@@ -289,6 +277,10 @@ function initApp (start, mapData) {
     notificationText = divMainContent.querySelector('#text-notification');
 
     const frameContentGroups = document.querySelector('#groups .frame-content');
+    const wrapper = frameContentGroups.querySelector('frame-wrapper-content');
+
+    initCopyKey(frameContentGroups, wrapper);
+    initGroupSettings(frameContentGroups, wrapper);
 
     listenFormAddGroup(
         document.getElementById('add-groups-form'),
@@ -300,6 +292,8 @@ function initApp (start, mapData) {
 
     if (Array.isArray(mapData) && mapData.length > 0) {
         adminAddMaterial(titleMaterial, frameContentMaterial);
-        renderGroups(start, mapData, frameContentGroups);
+        renderGroups(mapData, wrapper);
     }
+    
 };
+
