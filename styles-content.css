@@ -59,7 +59,7 @@
     white-space: nowrap;
 }
 
-/*.title {
+.title {
     width: 100%;
     height: 2rem;
     display: flex;
@@ -67,6 +67,7 @@
     justify-content: flex-start;
     font-size: 1.1rem;
 }
+/*
 .title .label-add {
     position: relative;
     flex-shrink: 0;
