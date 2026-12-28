@@ -189,13 +189,15 @@
     height: calc(100% - 3rem);
     width: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
-    margin: 1rem 0 0 0;
-    padding: 1rem 0 0 0;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 0.5rem 0 0 0;
+    padding: 0.5rem 0 0 0;
     overflow-y: auto;
     overflow-x: hidden;
+    position: relative;
+    border-top: 0.15rem solid var(--fon-color-2-shadow);
 }
 .frame-content::-webkit-scrollbar {
     margin: 1rem 0;
@@ -224,6 +226,10 @@
     flex-direction: column;
     gap: 1rem;
     padding: 0 0.5rem 0 0;
+}
+
+.wrapper-form-add-group {
+    position: fixed;
 }
 /*
 .div-group {

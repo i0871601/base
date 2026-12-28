@@ -231,7 +231,7 @@ function initApp (start, mapData) {
             <div class="frame-content">
               <div class="frame-wrapper-content">
                 <input type="radio" name="frame" id="on-create-group" class="input">
-                <label for="on-create-group" class="div-group">
+                <label for="on-create-group" class="wrapper-form-add-group">
                   <div id="text-button">
                     <p>Додати групу</p>
                     <div class="icon-copy">
