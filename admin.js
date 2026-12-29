@@ -231,6 +231,7 @@ function initWrapperActions(wrapper, frameContentGroups) {
       time: session?.time,
       token: session?.token,
     };
+    console.log(response);
 
     const response = await sendApiRequest(payload);
     console.log(response);
