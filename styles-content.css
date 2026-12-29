@@ -23,7 +23,7 @@
 
 #groups {
     flex: 0 0 35%;
-    min-width: 21rem;
+    min-width: 19rem;
     max-width: 25rem;
     border-right: 0.15rem solid var(--color-accent-dark);
 }
