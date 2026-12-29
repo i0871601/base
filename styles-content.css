@@ -66,6 +66,7 @@
     align-items: center;
     justify-content: flex-start;
     font-size: 1.1rem;
+    margin-bottom: 1rem;
 }
 .title p{
     margin: 0;
@@ -192,10 +193,9 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    margin: 0.5rem 0 0 0;
-    padding: 0.5rem 0 0 0;
     overflow-y: auto;
     overflow-x: hidden;
+    scrollbar-gutter: stable;
     position: relative;
 }
 .frame-content::-webkit-scrollbar {
@@ -229,8 +229,8 @@
 }
 
 .wrapper-form-add-group {
-    position: sticky;
-    width: calc(100% + 0.5rem);
+    position: fixed;
+    width: calc(35% - 5.85rem);
     background-color: var(--fon-color);
     cursor: pointer;
     pointer-events: auto;
