@@ -454,7 +454,7 @@
 }
 */
 
-#on-create-group:checked ~ .wrapper-form-add-group .text-button {
+#on-create-group:checked ~ .wrapper-form-add-group #text-button {
     opacity: 0;
     pointer-events: none;
 }
