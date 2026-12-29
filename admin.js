@@ -1,10 +1,7 @@
 let notificationCheckbox = null;
 let notificationText = null;
 
-function status (error, message, elCheckbox, elInput) {
-  console.log(error, message, elCheckbox, elInput, notificationCheckbox, notificationText);
-  if (!error) return;
-
+function status (message) {
   notificationCheckbox.checked = true;
   notificationText.textContent = message;
   console.log(4);
@@ -17,9 +14,10 @@ function status (error, message, elCheckbox, elInput) {
   }, 2000);
 }
 
-function resetInput_2(elCheckbox, elInput, message = '') {
+function resetInput_2(elInput, checkbox, message = '') {
   elInput.value = '';
-  status(Boolean(message), message, elCheckbox, elInput);
+  checkbox.checked = true;
+  if (Boolean(message)) status(message);
 }
 
 //Функція копіювання ключа доступу
@@ -236,13 +234,13 @@ function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
 
     if (!response) {
       console.log('Помилка з’єднання з сервером');
-      resetInput_2(checkbox, elInput, 'Помилка з’єднання з сервером');
+      resetInput_2(elInput, checkbox, 'Помилка з’єднання з сервером');
       return;
     }
 
     if (response.success) {
       console.log(response);
-      resetInput_2(checkbox, elInput, );
+      resetInput_2(elInput, checkbox);
       return;
     }
 
@@ -254,12 +252,12 @@ function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
     }
 
     if (!response.success) {
-      status(true, response.message, checkbox, elInput);
+      resetInput_2(elInput, checkbox, response.message);
       return;
     }
 
     console.log(response.message || 'Не вдалося додати групу');
-    status(true, response.message, checkbox, elInput);
+    resetInput_2(elInput, checkbox, response.message);
   });
 }
 
@@ -332,7 +330,7 @@ function initApp (start, mapData) {
     const frameContentGroups = document.querySelector('#groups .frame-content');
     const wrapper = frameContentGroups.querySelector('.frame-wrapper-content');
 
-    initWrapperActions(document.getElementById('create-name-group'), document.getElementById('send-create-name-group'), wrapper, frameContentGroups);
+    initWrapperActions(document.getElementById('create-name-group'), document.getElementById('off-create-group'), wrapper, frameContentGroups);
 
     //initCopyKey(frameContentGroups, wrapper);
     //initGroupSettings(frameContentGroups, wrapper);
