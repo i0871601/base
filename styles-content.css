@@ -253,7 +253,7 @@
 #text-button {
     position: absolute;
     z-index: 5;
-    border: 0.15rem dashed var(--fon-color-2-shadow);
+    border: 0.15rem dashed var(--color-accent-dark);
     color: var(--color-accent-dark);
     opacity: 1;
     transition: opacity 0.5s ease-in-out;
@@ -307,8 +307,9 @@
     align-items: center;
     justify-content: center;
 }
-#add-groups-form #label-add-name-group {
-    background-color: transparent;
+
+#label-add-name-group {
+    background-color: transparent !important;
     transition: background-color 0.5s ease-in-out;
 }
 
@@ -326,7 +327,7 @@
 #off-create-group span, #off-create-group span::before {
     width: 1rem;
     height: 0.15rem;
-    background-color: var(--color-error);
+    background-color: var(--fon-color);
     border-radius: 0.15rem;
     transform:  rotate(45deg);
 }
@@ -517,13 +518,6 @@
     opacity: 1;
 }
 */
-
-#on-create-group:checked ~ .wrapper-form-add-group {
-    pointer-events: none;
-}
-#on-create-group:checked ~ .wrapper-form-add-group #text-button {
-    opacity: 0;
-}
 #label-add-name-group:hover,
 #create-name-group:not(:placeholder-shown) ~ #label-add-name-group {
     background-color: var(--color-accent);
@@ -533,6 +527,14 @@
 #create-name-group:not(:placeholder-shown) ~ #label-add-name-group span,
 #create-name-group:not(:placeholder-shown) ~ #label-add-name-group span:before {
     background-color: var(--fon-color);
+}
+
+
+#on-create-group:checked ~ .wrapper-form-add-group {
+    pointer-events: none;
+}
+#on-create-group:checked ~ .wrapper-form-add-group #text-button {
+    opacity: 0;
 }
 
 
