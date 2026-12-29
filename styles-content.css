@@ -38,7 +38,7 @@
     position: absolute;
     right: 1rem;
     bottom: 1rem;
-    z-index: 4;
+    z-index: 7;
     min-width: 10rem;
     width: min-content;
     min-height: 1rem;
@@ -46,7 +46,7 @@
     background-color: var(--fon-color-3);
     box-shadow: 0 0 0.1rem var(--fon-color-2-shadow);
     color: var(--fon-color);
-    border-radius: 5rem;
+    border-radius: 1rem;
     display: flex;
     flex-direction: row;
     align-items: center;
