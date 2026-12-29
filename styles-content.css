@@ -233,8 +233,13 @@
     position: sticky;
     width: calc(100% + 0.5rem);
     background-color: var(--fon-color-3);
+    cursor: pointer;
+    pointer-events: auto;
 }
 
+.content-button{
+
+}
 #text-button {
     position: absolute;
     height: min-content;
@@ -244,11 +249,9 @@
     background-color: var(--fon-color-3);
     border-radius: 1rem;
     color: var(--fon-color);
-    cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    pointer-events: auto;
     opacity: 1;
 }
 #text-button p {
@@ -454,9 +457,11 @@
 }
 */
 
+#on-create-group:checked ~ .wrapper-form-add-group {
+    pointer-events: none;
+}
 #on-create-group:checked ~ .wrapper-form-add-group #text-button {
     opacity: 0;
-    pointer-events: none;
 }
 
 
