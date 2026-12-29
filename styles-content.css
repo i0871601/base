@@ -23,7 +23,7 @@
 
 #groups {
     flex: 0 0 35%;
-    min-width: 17rem;
+    min-width: 21rem;
     max-width: 25rem;
     border-right: 0.15rem solid var(--color-accent-dark);
 }
@@ -570,6 +570,7 @@
     overflow: hidden;
     pointer-events: none;
     z-index: 11;
+    opacity: 0;
     transition: opacity 0.5s ease-in-out;
   }
 
