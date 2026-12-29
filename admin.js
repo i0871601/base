@@ -232,14 +232,14 @@ function initApp (start, mapData) {
               <div class="frame-wrapper-content">
                 <input type="radio" name="frame" id="on-create-group" class="input">
                 <label for="on-create-group" class="wrapper-form-add-group">
-                  <div id="text-button">
+                  <div id="text-button" class="content-button">
                     <p>Додати групу</p>
                     <div class="icon-copy">
                       <span></span>
                       <span></span>
                     </div>
                   </div>
-                  <form id="add-groups-form">
+                  <form id="add-groups-form" class="content-button">
                     <input type="checkbox" id="send-create-name-group" class="input">
                     <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
                     <label for="send-create-name-group" class="label-add-name-group">
