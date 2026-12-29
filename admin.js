@@ -308,7 +308,7 @@ function initApp (start, mapData) {
     notificationText = divMainContent.querySelector('#text-notification');
 
     const frameContentGroups = document.querySelector('#groups .frame-content');
-    const wrapper = frameContentGroups.querySelector('frame-wrapper-content');
+    const wrapper = frameContentGroups.querySelector('.frame-wrapper-content');
 
     initWrapperActions(wrapper, frameContentGroups);
 
