@@ -236,7 +236,6 @@ function initApp (start, mapData) {
                     <p>Додати групу</p>
                     <div class="icon-copy">
                       <span></span>
-                      <span></span>
                     </div>
                   </div>
                   <form id="add-groups-form" class="content-button">
@@ -244,10 +243,8 @@ function initApp (start, mapData) {
                     <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
                     <label for="send-create-name-group" id="label-add-name-group">
                       <span></span>
-                      <span></span>
                     </label>
                     <label for="on-create-group" id="off-create-group">
-                      <span></span>
                       <span></span>
                     </label>
                   </form> 
