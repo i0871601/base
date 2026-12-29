@@ -248,6 +248,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    pointer-events: auto;
+    opacity: 1;
 }
 #text-button p {
     opacity: 0.4;
@@ -451,6 +453,11 @@
     opacity: 1;
 }
 */
+
+#on-create-group:checked ~ .wrapper-form-add-group .text-button {
+    opacity: 0;
+    pointer-events: none;
+}
 
 
 @media (orientation: portrait) {
