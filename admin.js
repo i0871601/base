@@ -225,7 +225,7 @@ function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
       ...extraData,
       signature: session?.signature,
       time: session?.time,
-      //token: session?.token,
+      token: session?.token,
     };
     console.log(payload);
 
