@@ -2,7 +2,7 @@ let notificationCheckbox = null;
 let notificationText = null;
 
 function status (error, message, elCheckbox, elInput) {
-  console.log(3);
+  console.log(error, message, elCheckbox, elInput, notificationCheckbox, notificationText);
   if (!error) return;
 
   notificationCheckbox.checked = true;
