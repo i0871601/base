@@ -214,7 +214,6 @@ function initWrapperActions(wrapper, frameContentGroups) {
   console.log(1);
 
   wrapper.addEventListener('click', async (event) => {
-    console.log(2);
     const target = event.target.closest('[data-action]');
     if (!target || !wrapper.contains(target)) return;
     if (notificationCheckbox?.checked) return;
@@ -234,7 +233,7 @@ function initWrapperActions(wrapper, frameContentGroups) {
       time: session?.time,
       token: session?.token,
     };
-    console.log(response);
+    console.log(payload);
 
     const response = await sendApiRequest(payload);
     console.log(response);
