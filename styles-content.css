@@ -520,10 +520,10 @@
 */
 #label-add-name-group:hover,
 #create-name-group:not(:placeholder-shown) ~ #label-add-name-group {
-    background-color: var(--color-accent);
+    background-color: var(--color-accent) !important;
 }
 #label-add-name-group:hover span, 
-#label-add-name-group span::before,
+#label-add-name-group:hover span::before,
 #create-name-group:not(:placeholder-shown) ~ #label-add-name-group span,
 #create-name-group:not(:placeholder-shown) ~ #label-add-name-group span:before {
     background-color: var(--fon-color);
