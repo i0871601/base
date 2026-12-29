@@ -234,7 +234,8 @@
     width: calc(100% + 0.5rem);
     background-color: var(--fon-color-3);
 }
-.text-button {
+
+#text-button {
     position: absolute;
     height: min-content;
     width: 100%;
