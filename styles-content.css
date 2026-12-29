@@ -67,6 +67,9 @@
     justify-content: flex-start;
     font-size: 1.1rem;
 }
+.title p{
+    margin: 0;
+}
 /*
 .title .label-add {
     position: relative;
@@ -226,10 +229,20 @@
     flex-direction: column;
     gap: 1rem;
     padding: 0 0.5rem 0 0;
+    position: relative;
 }
 
 .wrapper-form-add-group {
-    position: fixed;
+    position: sticky;
+    width: calc(100% + 0.5rem);
+    background-color: var(--fon-color-3);
+}
+.text-button {
+    position: absolute;
+    height: min-content;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    background-color: var(--fon-color-2-shadow);
 }
 /*
 .div-group {
