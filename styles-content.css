@@ -46,7 +46,7 @@
     background-color: var(--fon-color-3);
     box-shadow: 0 0 0.1rem var(--fon-color-2-shadow);
     color: var(--fon-color);
-    border-radius: 1rem;
+    border-radius: 0.5rem;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -239,6 +239,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    outline: 1rem solid var(--fon-color);
 }
 
 .content-button {
@@ -246,7 +247,7 @@
     width: 100%;
     padding: 0.5rem 1rem;
     background-color: var(--fon-color);
-    border-radius: 1rem;
+    border-radius: 0.5rem;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
