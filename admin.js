@@ -242,7 +242,7 @@ function initApp (start, mapData) {
                   <form id="add-groups-form" class="content-button">
                     <input type="checkbox" id="send-create-name-group" class="input">
                     <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
-                    <label for="send-create-name-group" class="label-add-name-group">
+                    <label for="send-create-name-group" id="label-add-name-group">
                       <span></span>
                       <span></span>
                     </label>
