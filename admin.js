@@ -176,10 +176,8 @@ function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
       time: session?.time,
       token: session?.token,
     };
-    console.log(payload);
 
     const response = await sendApiRequest(payload);
-    console.log(response);
 
     if (!response) {
       console.log('Помилка з’єднання з сервером');
@@ -190,6 +188,7 @@ function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
     if (response.success) {
       console.log(response);
       resetInput_2(elInput, checkbox);
+      renderGroups(response.groups, wrapper)
       return;
     }
 
