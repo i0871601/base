@@ -7,7 +7,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: var(--color-accent-dark);
+    color: var(--fon-color-2-shadow);
     opacity: 1;
     transition: opacity 0.5s ease-in-out, filter 0.5s ease-in-out;
 }
@@ -43,9 +43,9 @@
     width: min-content;
     min-height: 1rem;
     height: min-content;
-    background-color: var(--fon-color);
+    background-color: var(--fon-color-3);
     box-shadow: 0 0 0.1rem var(--fon-color-2-shadow);
-    color: var(--fon-color-3);
+    color: var(--fon-color);
     border-radius: 5rem;
     display: flex;
     flex-direction: row;
@@ -197,7 +197,6 @@
     overflow-y: auto;
     overflow-x: hidden;
     position: relative;
-    border-top: 0.15rem solid var(--fon-color-2-shadow);
 }
 .frame-content::-webkit-scrollbar {
     margin: 1rem 0;
@@ -208,7 +207,7 @@
     background: transparent;
 }
 .frame-content::-webkit-scrollbar-thumb {
-    background-color: var(--fon-color-2-shadow);
+    background-color: var(--color-accent-dark);
     border-radius: 25px;
 }
 .frame-content::-webkit-scrollbar-track {
