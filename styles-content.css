@@ -318,20 +318,21 @@
     height: 0.15rem;
     background-color: var(--color-accent);
     border-radius: 0.15rem;
+    transition: background-color 0.5s ease-in-out;
 }
 #label-add-name-group span::before {
     position: absolute;
     transform: rotate(90deg);
     content: '';
 }
-#off-create-group span, #off-create-group span::before {
+#off-create-from-group span, #off-create-from-group span::before {
     width: 1rem;
     height: 0.15rem;
     background-color: var(--fon-color);
     border-radius: 0.15rem;
     transform:  rotate(45deg);
 }
-#off-create-group span::before {
+#off-create-from-group span::before {
     position: absolute;
     transform: rotate(90deg);
     content: '';

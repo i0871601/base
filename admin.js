@@ -231,6 +231,7 @@ function initApp (start, mapData) {
             <div class="frame-content">
               <div class="frame-wrapper-content">
                 <input type="radio" name="frame" id="on-create-group" class="input">
+                <input type="radio" name="frame" id="off-create-group" class="input">
                 <label for="on-create-group" class="wrapper-form-add-group">
                   <div id="text-button" class="content-button">
                     <p>Додати групу</p>
@@ -244,7 +245,7 @@ function initApp (start, mapData) {
                     <label for="send-create-name-group" id="label-add-name-group">
                       <span></span>
                     </label>
-                    <label for="on-create-group" id="off-create-group">
+                    <label for="off-create-group" id="off-create-from-group">
                       <span></span>
                     </label>
                   </form> 
