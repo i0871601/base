@@ -253,6 +253,7 @@
 }
 #text-button {
     position: absolute;
+    z-index: 5;
     border: 0.15rem dashed var(--fon-color-2-shadow);
     color: var(--fon-color);
     opacity: 1;
@@ -316,7 +317,7 @@
 #label-add-name-group span, #label-add-name-group span::before {
     width: 1rem;
     height: 0.15rem;
-    background-color: var(--fon-color-2-shadow);
+    background-color: var(--fon-color-3);
     border-radius: 0.15rem;
 }
 #label-add-name-group span::before {
@@ -327,7 +328,7 @@
 #off-create-group span, #off-create-group span::before {
     width: 1rem;
     height: 0.15rem;
-    background-color: var(--fon-color-2-shadow);
+    background-color: var(--fon-color-3);
     border-radius: 0.15rem;
     transform:  rotate(45deg);
 }
