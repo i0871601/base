@@ -231,7 +231,7 @@
 .wrapper-form-add-group {
     position: sticky;
     width: calc(100% + 0.5rem);
-    background-color: var(--fon-color-3);
+    background-color: var(--fon-color);
     cursor: pointer;
     pointer-events: auto;
     display: flex;
@@ -243,7 +243,7 @@
     height: min-content;
     width: 100%;
     padding: 0.5rem 1rem;
-    background-color: var(--fon-color-3);
+    background-color: var(--fon-color);
     border-radius: 1rem;
     display: flex;
     flex-direction: row;
@@ -254,7 +254,7 @@
     position: absolute;
     z-index: 5;
     border: 0.15rem dashed var(--fon-color-2-shadow);
-    color: var(--fon-color);
+    color: var(--color-accent-dark);
     opacity: 1;
     transition: opacity 0.5s ease-in-out;
 }
@@ -272,7 +272,7 @@
 #text-button .icon-copy span, #text-button .icon-copy span::before {
     width: 1rem;
     height: 0.15rem;
-    background-color: var(--fon-color-2-shadow);
+    background-color: var(--color-accent-dark);
     border-radius: 0.15rem;
 }
 #text-button .icon-copy span::before {
@@ -282,7 +282,7 @@
 }
 
 #add-groups-form {
-    border: 0.15rem solid var(--fon-color-2-shadow);
+    border: 0.15rem solid var(--color-accent-dark);
 }
 #create-name-group {
     appearance: none;
@@ -293,7 +293,7 @@
     outline: none;
     border-radius: 0.5rem;
     width: calc(100% - 0.6rem - 3rem);
-    color: var(--color-accent-dark);
+    color: var(--fon-color-3);
     font-size: 0.9rem;
     pointer-events: auto;
 }
@@ -316,7 +316,7 @@
 #label-add-name-group span, #label-add-name-group span::before {
     width: 1rem;
     height: 0.15rem;
-    background-color: var(--fon-color-3);
+    background-color: var(--fon-color);
     border-radius: 0.15rem;
 }
 #label-add-name-group span::before {
@@ -327,7 +327,7 @@
 #off-create-group span, #off-create-group span::before {
     width: 1rem;
     height: 0.15rem;
-    background-color: var(--fon-color-3);
+    background-color: var(--fon-color);
     border-radius: 0.15rem;
     transform:  rotate(45deg);
 }
