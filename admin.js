@@ -235,25 +235,25 @@ function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
     if (!response) {
       console.log('Помилка з’єднання з сервером');
       resetInput_2(checkbox, elInput, 'Помилка з’єднання з сервером');
-      return;
+      //return;
     }
 
     if (response.success) {
       console.log(response);
       resetInput_2(checkbox, elInput, );
-      return;
+      //return;
     }
 
     if (response.sessionReset) {
       sessionStorage.clear();
       session = null;
       window.location.reload();
-      return;
+      //return;
     }
 
     if (!response.success) {
       status(true, response.message, checkbox, elInput);
-      return;
+      //return;
     }
 
     console.log(response.message || 'Не вдалося додати групу');
