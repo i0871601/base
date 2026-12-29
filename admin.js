@@ -151,9 +151,7 @@ function adminAddMaterial(titleMaterial, frameContentMaterial) {
 }
 
 function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
-  console.log(0);
   if (!wrapper) return;
-  console.log(1);
 
   wrapper.addEventListener('click', async (event) => {
     const target = event.target.closest('[data-action]');
@@ -161,7 +159,6 @@ function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
     if (notificationCheckbox?.checked) return;
 
     event.preventDefault();
-    console.log(2);
 
     const { action, ...extraData } = target.dataset;
     const textInput =
@@ -176,8 +173,9 @@ function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
       time: session?.time,
       token: session?.token,
     };
-
+    console.log(payload);
     const response = await sendApiRequest(payload);
+    console.log(response);
 
     if (!response) {
       console.log('Помилка з’єднання з сервером');
