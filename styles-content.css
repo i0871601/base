@@ -510,10 +510,6 @@
     pointer-events: auto;
 }
 
-#on-off-notification:checked ~ #notification {
-    opacity: 0.5;
-}
-
 #groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title #label-add-materials {
     pointer-events: auto;
     opacity: 1;
@@ -536,6 +532,10 @@
 }
 #on-create-group:checked ~ .wrapper-form-add-group #text-button {
     opacity: 0;
+}
+
+#on-off-notification:checked ~ #notification {
+    opacity: 1;
 }
 
 
