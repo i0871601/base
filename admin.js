@@ -4,7 +4,6 @@ let notificationText = null;
 function status (message) {
   notificationCheckbox.checked = true;
   notificationText.textContent = message;
-  console.log(4);
 
   setTimeout(() => {
     notificationCheckbox.checked = false;
@@ -151,56 +150,6 @@ function adminAddMaterial(titleMaterial, frameContentMaterial) {
   );
 }
 
-function listenFormAddGroup(elForm, elInput, checkbox, onOffForm, frameContentGroups) {
-  elForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
-    const nameGroups = elInput.value.trim();
-    if (!nameGroups) {
-      status(false, true, 'Назву групи пуста. Введіть назву', checkbox, elInput);
-      return;
-    }
-
-    status(true, false, '', checkbox, elInput);
-
-    const newGroup = await sendApiRequest({
-      action: 'addgroup',
-      nameGroups,
-      signature: session.signature,
-      time: session.time,
-      token: session.token
-    });
-
-    if (!newGroup) {
-      console.log('Помилка з’єднання з сервером');
-      resetInput_2(checkbox, elInput);
-      return;
-    }
-
-    if (newGroup.success) {
-      console.log(newGroup);
-      resetInput_2(checkbox, elInput);
-      if (onOffForm) onOffForm.checked = false;
-      renderGroups(newGroup.groups, frameContentGroups);
-      return;
-    }
-
-    if (newGroup.sessionReset) {
-      sessionStorage.clear();
-      session = null;
-      window.location.reload();
-      return;
-    }
-
-    console.log(newGroup.message || 'Не вдалося додати групу');
-    status(false, true, newGroup.message, checkbox, elInput);
-  });
-
-  checkbox.addEventListener('change', () => {
-    if (!checkbox.disabled) elForm.requestSubmit();
-  });
-}
-
 function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
   console.log(0);
   if (!wrapper) return;
@@ -335,20 +284,8 @@ function initApp (start, mapData) {
     //initCopyKey(frameContentGroups, wrapper);
     //initGroupSettings(frameContentGroups, wrapper);
 
-    /*listenFormAddGroup(
-        document.getElementById('add-groups-form'),
-        document.getElementById('create-name-group'),
-        document.getElementById('send-create-name-group'),
-        document.getElementById('on-create-group'),
-        frameContentGroups
-    );
-
-    //візаєм один єдий слухаш на контейнер frame-wrapper-content, який дивиться якщо натиснутий інпут чи є в нього дата якщо так, то відправляємо запит який передає дату
-    //тобто якщо це добавити групу в інпута є дата ми отримуєм значення і відправляєм у воркер
     if (Array.isArray(mapData) && mapData.length > 0) {
-        adminAddMaterial(titleMaterial, frameContentMaterial);
         renderGroups(mapData, wrapper);
-    }*/
-    
+    }
 };
 
