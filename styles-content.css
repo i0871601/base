@@ -229,8 +229,10 @@
 }
 
 .wrapper-form-add-group {
-    position: fixed;
-    width: calc(35% - 5.85rem);
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
     background-color: var(--fon-color);
     cursor: pointer;
     pointer-events: auto;
@@ -338,7 +340,6 @@
     content: '';
 }
 
-/*
 .div-group {
     width: 100%;
     height: min-content;
@@ -353,6 +354,7 @@
     cursor: pointer;
     transition: border 0.4s ease-in-out;
 }
+/*
 .title-content-group {
     width: 100%;
     height: min-content;
