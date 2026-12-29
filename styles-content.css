@@ -232,6 +232,7 @@
     position: sticky;
     top: 0;
     left: 0;
+    z-index: 5;
     width: 100%;
     background-color: var(--fon-color);
     cursor: pointer;
@@ -348,12 +349,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: var(--fon-color-2);
+    background-color: var(--fon-color);
     border-radius: 0.5rem;
-    border: 0.01rem solid var(--fon-color-2-shadow);
+    border: 0.1rem solid var(--color-accent-dark);
     border-left-width: 0.5rem;
     cursor: pointer;
-    transition: border 0.4s ease-in-out;
+    opacity: 0.5;
+    transition: border 0.4s ease-in-out, opacity 0.4s ease-in-out;
 }
 /*
 .title-content-group {
