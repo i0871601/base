@@ -209,6 +209,7 @@ function listenFormAddGroup(elForm, elInput, checkbox, onOffForm, frameContentGr
 }
 
 function initWrapperActions(wrapper, frameContentGroups) {
+  console.log(0);
   if (!wrapper) return;
   console.log(1);
 
