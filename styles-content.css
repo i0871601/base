@@ -238,21 +238,22 @@
 }
 
 .content-button {
-
-}
-#text-button {
-    position: absolute;
     height: min-content;
     width: 100%;
     padding: 0.5rem 1rem;
-    border: 0.15rem dashed var(--fon-color-2-shadow);
     background-color: var(--fon-color-3);
     border-radius: 1rem;
-    color: var(--fon-color);
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
+}
+#text-button {
+    position: absolute;
+    border: 0.15rem dashed var(--fon-color-2-shadow);
+    color: var(--fon-color);
     opacity: 1;
+    transition: opacity 0.5s ease-in-out;
 }
 #text-button p {
     opacity: 0.4;
@@ -275,6 +276,35 @@
     position: absolute;
     transform: rotate(90deg);
 }
+
+#add-groups-form {
+    border: 0.15rem solid var(--fon-color-2-shadow);
+}
+#create-name-group {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    border-radius: 0.5rem;
+    height: calc(2.6rem - 0.6rem);
+    width: calc(100% - 0.6rem - 3rem);
+    padding: 0 0.5rem;
+    color: var(--color-accent-dark);
+    font-size: 0.9rem;
+    pointer-events: auto;
+}
+#add-groups-form label {
+    width: 1.5rem;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    background-color: var(--color-error);
+}
+#add-groups-form label:first-child {
+    background-color: var(--color-accent);
+}
+
 /*
 .div-group {
     width: 100%;
