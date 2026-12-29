@@ -573,11 +573,11 @@
     transition: opacity 0.5s ease-in-out;
   }
 
-  #groups:has(.frame-content input[name="frame"]:checked) ~ #materials {
+  #groups:has(.frame-content input[name="frame"]:checked:not(.create)) ~ #materials {
     opacity: 1;
     pointer-events: auto;
   }
-  #groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title #label-off-material{
+  #groups:has(.frame-content input[name="frame"]:checked:not(.create)) ~ #materials .title #label-off-material{
     display: flex;
   }
   #input-group:checked ~ #materials {
