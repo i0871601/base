@@ -25,7 +25,7 @@
     flex: 0 0 35%;
     min-width: 17rem;
     max-width: 25rem;
-    border-right: 0.15rem solid var(--fon-color-2-shadow);
+    border-right: 0.15rem solid var(--color-accent-dark);
 }
 
 #materials {
