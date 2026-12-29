@@ -138,8 +138,8 @@ function renderGroups(groupsData, wrapper) {
             <span></span>
             <div class="setting-groups">
               <label for="off-setting-groups" class="label-off-setting"></label>
-              <p class="setting-access" data-id="${el.id}" data-access="${el.access}">${textAccess} доступ</p>
-              <p class="setting-remove" data-id="${el.id}" data-key="${el.key}">Видалити</p>
+              <p class="setting-access" data-action="accessGroup" data-id="${el.id}" data-access="${el.access}">${textAccess} доступ</p>
+              <p class="setting-remove" data-action="accessGroup" data-id="${el.id}" data-key="${el.key}">Видалити</p>
             </div>
           </label>
         </label>
@@ -208,6 +208,36 @@ function listenFormAddGroup(elForm, elInput, checkbox, onOffForm, frameContentGr
   });
 }
 
+function initWrapperActions(wrapper, frameContentGroups) {
+  if (!wrapper) return;
+
+  wrapper.addEventListener('click', async (event) => {
+    const target = event.target.closest('[data-action]');
+    if (!target || !wrapper.contains(target)) return;
+    if (notificationCheckbox?.checked) return;
+
+    event.preventDefault();
+
+    const { action, ...extraData } = target.dataset;
+    const textInput =
+      target.parentElement?.querySelector('input[type="text"]') ||
+      wrapper.querySelector('#create-name-group');
+
+    const payload = {
+      action,
+      ...(action === 'addgroup' ? { nameGroups: textInput?.value.trim() || '' } : {}),
+      ...extraData,
+      signature: session?.signature,
+      time: session?.time,
+      token: session?.token,
+    };
+
+    const response = await sendApiRequest(payload);
+    console.log(response);
+  });
+}
+
+
 function initApp (start, mapData) {
     const divMainContent = document.getElementById('contents');
     const divMaterial = document.getElementById('materials');
@@ -239,16 +269,15 @@ function initApp (start, mapData) {
                       <span></span>
                     </div>
                   </div>
-                  <form id="add-groups-form" class="content-button">
-                    <input type="checkbox" id="send-create-name-group" class="input">
+                  <div id="add-groups-form" class="content-button">
                     <input type="text" id="create-name-group" placeholder="назва групи" autocomplete="off" autocorrect="off" spellcheck="false" autofocus>
-                    <label for="send-create-name-group" id="label-add-name-group">
+                    <div id="label-add-name-group" data-action="addgroup">
                       <span></span>
-                    </label>
+                    </div>
                     <label for="off-create-group" id="off-create-from-group">
                       <span></span>
                     </label>
-                  </form> 
+                  </div> 
                 </label>
               </div>
             </div>
@@ -274,8 +303,10 @@ function initApp (start, mapData) {
     notificationCheckbox = divMainContent.querySelector('#on-off-notification');
     notificationText = divMainContent.querySelector('#text-notification');
 
-    //const frameContentGroups = document.querySelector('#groups .frame-content');
-    //const wrapper = frameContentGroups.querySelector('frame-wrapper-content');
+    const frameContentGroups = document.querySelector('#groups .frame-content');
+    const wrapper = frameContentGroups.querySelector('frame-wrapper-content');
+
+    initWrapperActions(wrapper, frameContentGroups);
 
     //initCopyKey(frameContentGroups, wrapper);
     //initGroupSettings(frameContentGroups, wrapper);
@@ -288,6 +319,8 @@ function initApp (start, mapData) {
         frameContentGroups
     );
 
+    //візаєм один єдий слухаш на контейнер frame-wrapper-content, який дивиться якщо натиснутий інпут чи є в нього дата якщо так, то відправляємо запит який передає дату
+    //тобто якщо це добавити групу в інпута є дата ми отримуєм значення і відправляєм у воркер
     if (Array.isArray(mapData) && mapData.length > 0) {
         adminAddMaterial(titleMaterial, frameContentMaterial);
         renderGroups(mapData, wrapper);

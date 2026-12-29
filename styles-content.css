@@ -295,7 +295,7 @@
     font-size: 0.9rem;
     pointer-events: auto;
 }
-#add-groups-form label {
+#add-groups-form label, #label-add-name-group {
     width: 1.5rem;
     aspect-ratio: 1 / 1;
     display: flex;
