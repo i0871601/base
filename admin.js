@@ -210,8 +210,10 @@ function listenFormAddGroup(elForm, elInput, checkbox, onOffForm, frameContentGr
 
 function initWrapperActions(wrapper, frameContentGroups) {
   if (!wrapper) return;
+  console.log(1);
 
   wrapper.addEventListener('click', async (event) => {
+    console.log(2);
     const target = event.target.closest('[data-action]');
     if (!target || !wrapper.contains(target)) return;
     if (notificationCheckbox?.checked) return;
