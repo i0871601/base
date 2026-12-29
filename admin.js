@@ -1,13 +1,7 @@
 let notificationCheckbox = null;
 let notificationText = null;
 
-function status (value, error, message, elCheckbox, elInput) {
-  if (value !== '' && elCheckbox && elInput) {
-    elCheckbox.checked = value;
-    elCheckbox.disabled = value;
-    elInput.readOnly = value;
-  }
-
+function status (error, message, elCheckbox, elInput) {
   if (!error) return;
 
   notificationCheckbox.checked = true;
@@ -23,8 +17,7 @@ function status (value, error, message, elCheckbox, elInput) {
 
 function resetInput_2(elCheckbox, elInput, message = '') {
   elInput.value = '';
-  elInput.type = 'text';
-  status(false, Boolean(message), message, elCheckbox, elInput);
+  status(Boolean(message), message, elCheckbox, elInput);
 }
 
 //Функція копіювання ключа доступу
@@ -208,7 +201,7 @@ function listenFormAddGroup(elForm, elInput, checkbox, onOffForm, frameContentGr
   });
 }
 
-function initWrapperActions(wrapper, frameContentGroups) {
+function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
   console.log(0);
   if (!wrapper) return;
   console.log(1);
@@ -232,12 +225,39 @@ function initWrapperActions(wrapper, frameContentGroups) {
       ...extraData,
       signature: session?.signature,
       time: session?.time,
-      token: session?.token,
+      //token: session?.token,
     };
     console.log(payload);
 
     const response = await sendApiRequest(payload);
     console.log(response);
+
+    if (!response) {
+      console.log('Помилка з’єднання з сервером');
+      resetInput_2(checkbox, elInput, 'Помилка з’єднання з сервером');
+      return;
+    }
+
+    if (response.success) {
+      console.log(response);
+      resetInput_2(checkbox, elInput, );
+      return;
+    }
+
+    if (response.sessionReset) {
+      sessionStorage.clear();
+      session = null;
+      window.location.reload();
+      return;
+    }
+
+    if (!response.success) {
+      status(true, response.message, checkbox, elInput);
+      return;
+    }
+
+    console.log(response.message || 'Не вдалося додати групу');
+    status(true, response.message, checkbox, elInput);
   });
 }
 
@@ -310,7 +330,7 @@ function initApp (start, mapData) {
     const frameContentGroups = document.querySelector('#groups .frame-content');
     const wrapper = frameContentGroups.querySelector('.frame-wrapper-content');
 
-    initWrapperActions(wrapper, frameContentGroups);
+    initWrapperActions(document.getElementById('create-name-group'), document.getElementById('send-create-name-group'), wrapper, frameContentGroups);
 
     //initCopyKey(frameContentGroups, wrapper);
     //initGroupSettings(frameContentGroups, wrapper);
