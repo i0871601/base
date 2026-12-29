@@ -130,8 +130,8 @@ function renderGroups(groupsData, wrapper) {
             <span></span>
             <div class="setting-groups">
               <label for="off-setting-groups" class="label-off-setting"></label>
-              <p class="setting-access" data-action="accessGroup" data-id="${el.id}" data-access="${el.access}">${textAccess} доступ</p>
-              <p class="setting-remove" data-action="accessGroup" data-id="${el.id}" data-key="${el.key}">Видалити</p>
+              <p class="setting-access" data-action="accessGroup" data-groupId="${el.id}" data-access="${el.access}">${textAccess} доступ</p>
+              <p class="setting-remove" data-action="accessGroup" data-groupId="${el.id}" data-key="${el.key}">Видалити</p>
             </div>
           </label>
         </label>
