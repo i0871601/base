@@ -219,6 +219,7 @@ function initWrapperActions(wrapper, frameContentGroups) {
     if (notificationCheckbox?.checked) return;
 
     event.preventDefault();
+    console.log(2);
 
     const { action, ...extraData } = target.dataset;
     const textInput =
