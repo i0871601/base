@@ -276,13 +276,13 @@ function initApp (start, mapData) {
     notificationCheckbox = divMainContent.querySelector('#on-off-notification');
     notificationText = divMainContent.querySelector('#text-notification');
 
-    const frameContentGroups = document.querySelector('#groups .frame-content');
-    const wrapper = frameContentGroups.querySelector('frame-wrapper-content');
+    //const frameContentGroups = document.querySelector('#groups .frame-content');
+    //const wrapper = frameContentGroups.querySelector('frame-wrapper-content');
 
-    initCopyKey(frameContentGroups, wrapper);
-    initGroupSettings(frameContentGroups, wrapper);
+    //initCopyKey(frameContentGroups, wrapper);
+    //initGroupSettings(frameContentGroups, wrapper);
 
-    listenFormAddGroup(
+    /*listenFormAddGroup(
         document.getElementById('add-groups-form'),
         document.getElementById('create-name-group'),
         document.getElementById('send-create-name-group'),
@@ -293,7 +293,7 @@ function initApp (start, mapData) {
     if (Array.isArray(mapData) && mapData.length > 0) {
         adminAddMaterial(titleMaterial, frameContentMaterial);
         renderGroups(mapData, wrapper);
-    }
+    }*/
     
 };
 
