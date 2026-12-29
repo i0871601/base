@@ -242,7 +242,35 @@
     height: min-content;
     width: 100%;
     padding: 0.5rem 1rem;
+    border: 0.15rem dashed var(--fon-color-2-shadow);
+    background-color: var(--fon-color-3);
+    border-radius: 1rem;
+    color: var(--fon-color);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.text-button p {
+    opacity: 0.4;
+}
+.text-button .icon-copy {
+    width: 1.5rem;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.text-button .icon-copy span {
+    width: 1rem;
+    height: 0.15rem;
     background-color: var(--fon-color-2-shadow);
+    border-radius: 0.15rem;
+}
+.text-button .icon-copy span:first-child {
+    position: absolute;
+    transform: rotate(90deg);
 }
 /*
 .div-group {
