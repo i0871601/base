@@ -527,7 +527,7 @@
     border-color: var(--color-accent);
     color: var(--color-accent);
 }
-#text-button:hover span {
+#text-button:hover span, #text-button:hover span::before {
     background-color: var(--color-accent);
 }
 
