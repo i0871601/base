@@ -235,12 +235,14 @@
     z-index: 5;
     width: 100%;
     background-color: var(--fon-color);
+    border: 0.15rem dashed var(--color-accent-dark);
+    outline: 1rem solid var(--fon-color);
+    border-radius: 0.5rem;
     cursor: pointer;
     pointer-events: auto;
     display: flex;
     align-items: center;
     justify-content: center;
-    outline: 1rem solid var(--fon-color);
 }
 
 .content-button {
@@ -257,7 +259,6 @@
 #text-button {
     position: absolute;
     z-index: 5;
-    border: 0.15rem dashed var(--color-accent-dark);
     color: var(--color-accent-dark);
     opacity: 1;
     transition: opacity 0.5s ease-in-out,
@@ -286,9 +287,6 @@
     content: '';
 }
 
-#add-groups-form {
-    border: 0.15rem solid var(--color-accent-dark);
-}
 #create-name-group {
     appearance: none;
     -webkit-appearance: none;
