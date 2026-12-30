@@ -243,6 +243,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: border 0.5s ease-in-out;
 }
 
 .content-button {
@@ -261,9 +262,7 @@
     z-index: 5;
     color: var(--color-accent-dark);
     opacity: 1;
-    transition: opacity 0.5s ease-in-out,
-        border 0.5s ease-in-out,
-        color 0.5s ease-in-out;
+    transition: opacity 0.5s ease-in-out, color 0.5s ease-in-out;
 }
 
 #text-button .icon-copy {
@@ -535,11 +534,14 @@
     opacity: 1;
 }
 */
-#text-button:hover {
+#on-create-group:not(:checked) ~ .wrapper-form-add-group:hover {
     border-color: var(--color-accent);
+}
+#on-create-group:not(:checked) ~ .wrapper-form-add-group:hover #text-button {
     color: var(--color-accent);
 }
-#text-button:hover span, #text-button:hover span::before {
+#on-create-group:not(:checked) ~ .wrapper-form-add-group:hover #text-button span, 
+#on-create-group:not(:checked) ~ .wrapper-form-add-group:hover #text-button span::before {
     background-color: var(--color-accent);
 }
 
@@ -557,6 +559,8 @@
 
 #on-create-group:checked ~ .wrapper-form-add-group {
     pointer-events: none;
+    border-style: solid;
+    border-color: var(--color-accent);
 }
 #on-create-group:checked ~ .wrapper-form-add-group #text-button {
     opacity: 0;
