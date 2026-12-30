@@ -282,6 +282,8 @@
     pointer-events: none;
     opacity: 0.5;
     color: var(--fon-color-2-shadow);
+    transition: color 0.4s ease-in-out,
+        opacity 0.4s ease-in-out;
 }
 .title-content-group .key .icons-copy {
     height: 80%;
@@ -296,6 +298,7 @@
     border: 0.1rem solid var(--fon-color-2-shadow);
     border-radius: 0.3rem;
     position: absolute;
+    transition: border 0.4s ease-in-out;
 }
 .title-content-group .key .icons-copy span:first-child {
     top: 0;
@@ -305,6 +308,7 @@
     bottom: 0;
     left: 0;
     background-color: var(--fon-color);
+    transition: background-color 0.4s ease-in-out;
 }
 /*
 
