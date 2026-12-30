@@ -260,7 +260,9 @@
     border: 0.15rem dashed var(--color-accent-dark);
     color: var(--color-accent-dark);
     opacity: 1;
-    transition: opacity 0.5s ease-in-out;
+    transition: opacity 0.5s ease-in-out,
+        border 0.5s ease-in-out,
+        color 0.5s ease-in-out;
 }
 
 #text-button .icon-copy {
@@ -276,6 +278,7 @@
     height: 0.15rem;
     background-color: var(--color-accent-dark);
     border-radius: 0.15rem;
+    transition: background-color 0.5s ease-in-out;
 }
 #text-button .icon-copy span::before {
     position: absolute;
@@ -520,6 +523,14 @@
     opacity: 1;
 }
 */
+#text-button:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+#text-button:hover span {
+    background-color: var(--color-accent);
+}
+
 #label-add-name-group:hover,
 #create-name-group:not(:placeholder-shown) ~ #label-add-name-group {
     background-color: var(--color-accent) !important;
