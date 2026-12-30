@@ -358,7 +358,9 @@
     border-left-width: 0.5rem;
     cursor: pointer;
     opacity: 0.5;
-    transition: border 0.4s ease-in-out, opacity 0.4s ease-in-out;
+    transition: border 0.4s ease-in-out, 
+        opacity 0.4s ease-in-out,
+        background-color 0.4s ease-in-out;
 }
 /*
 .title-content-group {
@@ -555,7 +557,10 @@
 }
 
 #groups .frame-content .frame-wrapper-content .input:checked + .div-group {
+    opacity: 1;
     border-left-color: var(--color-accent);
+    border: 0.1rem solid transparent;
+    background-color: var(--color-accent-dark);
 }
 
 
