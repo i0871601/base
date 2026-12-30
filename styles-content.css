@@ -554,6 +554,9 @@
     opacity: 1;
 }
 
+#groups .frame-content .frame-wrapper-content .input:checked + .div-group {
+    border-left-color: var(--color-accent);
+}
 
 
 @media (orientation: portrait) {
