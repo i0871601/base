@@ -279,10 +279,8 @@
     gap: 0.5rem;
     align-items: center;
     cursor: pointer;
-}
-.title-content-group .key p {
-    color: var(--fon-color);
     opacity: 0.5;
+    color: var(--fon-color-2-shadow);
 }
 .title-content-group .key .icons-copy {
     height: 80%;
@@ -305,7 +303,7 @@
 .title-content-group .key .icons-copy span:last-child {
     bottom: 0;
     left: 0;
-    background-color: var(--fon-color-2);
+    background-color: var(--fon-color);
 }
 /*
 
@@ -444,6 +442,12 @@
     background-color: var(--fon-color);
 }
 
+.key:hover {
+    color: var(--color-accent);
+}
+.key:hover .icons-copy span {
+    border-color: var(--color-accent);
+}
 
 #on-create-group:checked ~ .wrapper-form-add-group {
     pointer-events: none;
@@ -458,15 +462,17 @@
     opacity: 1;
 }
 
-#groups .frame-content .frame-wrapper-content .input:checked + .div-group {
+.frame-wrapper-content .input:checked + .div-group {
     opacity: 1;
     border: 0.1rem solid var(--color-accent-dark);
     background-color: var(--color-accent-dark);
 }
-#groups .frame-content .frame-wrapper-content .input:checked + .div-group::before {
+.frame-wrapper-content .input:checked + .div-group::before {
     background-color: var(--color-accent);
 }
-
+.frame-wrapper-content .input:checked + .div-group .title-content-group .key .icons-copy span:last-child {
+    background-color: var(--color-accent-dark);
+}
 
 @media (orientation: portrait) {
   .content {
