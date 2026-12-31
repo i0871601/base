@@ -272,6 +272,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     opacity: 0.5;
+    color: var(--fon-color-2-shadow);
+    transition: opacity 0.4s ease-in-out;
 }
 .title-content-group .key {
     display: flex;
@@ -472,6 +474,9 @@
 }
 .frame-wrapper-content .input:checked + .div-group::before {
     background-color: var(--color-accent);
+}
+.frame-wrapper-content .input:checked + .div-group .title-content-group .name-group {
+    opacity: 1;
 }
 .frame-wrapper-content .input:checked + .div-group .title-content-group .key .icons-copy span:last-child {
     background-color: var(--color-accent-dark);
