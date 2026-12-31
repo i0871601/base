@@ -459,7 +459,6 @@
     opacity: 1;
 }
 
-
 .frame-wrapper-content .input:checked + .div-group {
     border: 0.1rem solid var(--color-accent-dark);
     background-color: var(--color-accent-dark);
