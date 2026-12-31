@@ -446,6 +446,14 @@
     background-color: var(--fon-color);
 }
 
+.key:hover {
+    color: var(--color-accent);
+    opacity: 1;
+}
+.key:hover .icons-copy span {
+    border-color: var(--color-accent);
+}
+
 #on-create-group:checked ~ .wrapper-form-add-group {
     pointer-events: none;
     border-style: solid;
@@ -468,13 +476,6 @@
 }
 .frame-wrapper-content .input:checked + .div-group .title-content-group .key .icons-copy span:last-child {
     background-color: var(--color-accent-dark);
-}
-.frame-wrapper-content .input:checked + .div-group .title-content-group .key:hover {
-    color: var(--color-accent);
-    opacity: 1;
-}
-.frame-wrapper-content .input:checked + .div-group .title-content-group .key:hover .icons-copy span {
-    border-color: var(--color-accent);
 }
 
 @media (orientation: portrait) {
