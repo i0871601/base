@@ -185,7 +185,7 @@ function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
 
     if (response.success) {
       console.log(response);
-      if (response.access) {
+      if (typeof response.access === "boolean") {
         const textAccess = response.access === true ? 'Закрити' : 'Відкрити';
         target.dataset.access = response.access;
         target.textContent = `${textAccess} доступ`;
