@@ -408,10 +408,6 @@
 #groups .frame-content .frame-wrapper-content .input:checked + .div-group {
     border-left-color: var(--color-accent);
 }
-.div-group .input:checked ~ .input-setting .setting-groups {
-    opacity: 1;
-    pointer-events: auto;
-}
 
 #groups:has(.frame-content input[name="frame"]:checked) ~ #materials .title #label-add-materials {
     pointer-events: auto;
@@ -480,6 +476,11 @@
 }
 .frame-wrapper-content .input:checked + .div-group .title-content-group .key .icons-copy span:last-child {
     background-color: var(--color-accent-dark);
+}
+
+.div-group .input:checked ~ .input-setting .setting-groups {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 @media (orientation: portrait) {
