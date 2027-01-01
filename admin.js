@@ -185,8 +185,15 @@ function initWrapperActions(elInput, checkbox, wrapper, frameContentGroups) {
 
     if (response.success) {
       console.log(response);
-      resetInput_2(elInput, checkbox);
-      renderGroups(response.groups, wrapper)
+      if (response.access) {
+        const textAccess = response.access === true ? 'Закрити' : 'Відкрити';
+        target.dataset.access = response.access;
+        target.textContent = `${textAccess} доступ`;
+      }
+      else {
+        resetInput_2(elInput, checkbox);
+        renderGroups(response.groups, wrapper)
+      }
       return;
     }
 
