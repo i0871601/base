@@ -327,8 +327,7 @@
     border-radius: 0.5rem;
     background-color: var(--fon-color-2-shadow);
     opacity: 0.5;
-    transition: opacity 0.4s ease-in-out,
-        background-color 0.4s ease-in-out;
+    transition: opacity 0.4s ease-in-out;
 }
 .setting-groups {
     position: absolute;
@@ -391,12 +390,6 @@
     background-color: var(--fon-color-3);
 }*/
 
-.div-group .input-setting:hover span {
-    background-color: var(--color-accent-dark);
-}
-.setting-groups p:hover {
-    opacity: 1;
-}
 
 /*
 
@@ -453,6 +446,13 @@
 }
 .key:hover .icons-copy span {
     border-color: var(--color-accent);
+}
+.div-group .input-setting:hover span {
+    opacity: 1;
+}
+
+.setting-groups p:hover {
+    opacity: 1;
 }
 
 #on-create-group:checked ~ .wrapper-form-add-group {
