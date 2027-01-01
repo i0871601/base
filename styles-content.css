@@ -310,8 +310,6 @@
     left: 0;
     background-color: var(--fon-color);
 }
-/*
-
 
 .div-group .input-setting {
     position: relative;
@@ -328,7 +326,9 @@
     aspect-ratio: 1 / 1;
     border-radius: 0.5rem;
     background-color: var(--fon-color-2-shadow);
-    transition: background-color 0.4s ease-in-out;
+    opacity: 0.5;
+    transition: opacity 0.4s ease-in-out,
+        background-color 0.4s ease-in-out;
 }
 .setting-groups {
     position: absolute;
@@ -342,9 +342,8 @@
     font-size: 1rem;
     padding: 0.5rem 1rem;
     border-radius: 0.5rem;
-    background-color: var(--fon-color-2);
-    box-shadow: 0 0 0.1rem var(--fon-color-2-shadow);
-    border: 0.01rem solid var(--fon-color-2-shadow);
+    background-color: var(--fon-color);
+    box-shadow: 0 0 0.1rem var(--color-accent-dark);
     z-index: 3;
     opacity: 0;
     pointer-events: none;
@@ -365,6 +364,7 @@
     cursor: pointer;
     transition: opacity 0.4s ease-in-out;
 }
+/*
 
 .title #label-add-materials {
     pointer-events: none;
@@ -389,7 +389,7 @@
 }
 #add-groups-form label:hover span {
     background-color: var(--fon-color-3);
-}
+}*/
 
 .div-group .input-setting:hover span {
     background-color: var(--color-accent-dark);
@@ -398,7 +398,7 @@
     opacity: 1;
 }
 
-
+/*
 
 #input-add-groups:checked ~ #groups .title #add-groups-form {
     height: 3.6rem;
